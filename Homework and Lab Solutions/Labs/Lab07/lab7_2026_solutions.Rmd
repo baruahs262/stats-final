@@ -1,0 +1,521 @@
+---
+jupyter:
+  jupytext:
+    formats: ipynb,Rmd
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.14.1
+  kernelspec:
+    display_name: R
+    language: R
+    name: ir
+output:
+  html_document:
+    df_print: paged
+---
+
+# Lab 7
+
+## Factorials and Combinations
+
+Factorials and combinations play an important role when computing probabilities of events with and without replacement. They are also important in other areas of statistics
+
+The definition of factorial is
+
+$$
+n! = \prod_{i=1}^{n} {i}.
+$$
+
+This is the product of the first $n$ positive integers. Another way of thinking of $n$ factorial is as the number of ways of arranging $n$ objects where order matters.
+
+Write a function called `fac` that calculates the factorial of a number. Return a value of $1$ if $n=0$ and NA if $n<0$. Note that you will need to have two if conditions to handle these cases.
+
+**Tip** There is an element in R (and most other programming languages) called `NA` (not available). It is used to denote values that are missing or undefined. For instance, if I write the fraction function below, I do not want the user to enter 0 for the denominator.
+
+```{r}
+frac <- function(numerator, denominator) {
+  
+  if (denominator == 0) {
+    return(NA)
+  } else {
+    return(numerator/denominator)
+  }
+}
+
+frac(1, 4)
+frac(3, 0)
+```
+
+```{r}
+#Hint : starts with a baseline variable that multiplies from 1 to the number itself using loops.
+fac <- function(n){
+  
+  if (n == 0) {
+    return(1)
+  } else if (n < 0) {
+    return(NA)
+  } else {
+    
+    prod = 1
+    for (i in 1:n){
+      prod = prod * i
+    }
+    
+    return(prod)
+    
+  }
+}
+fac(5)
+
+```
+
+**TIP** A cleaner way of computing factorials is with a technique called *recursion*. You will **NOT** be tested in any way on recursion, but for those interested, you may look at the bottom of the document for more details.
+
+Suppose that there are $n$ objects and you want to place them in $k$ places. There are $n$ choices for the first place, $n-1$ for the second place, ..., and $n-k+1$ choices for the $k^{th}$ place. This leads to $n*(n-1)*\cdots*(n-k+1)=n!/(n-k)!=P(n,k)$ total **permutations** of $k$ objects from $n$ objects.
+
+The order of the objects matters for permutations. It does not matter for **combinations**. A particular combination will correspond to $k*(k-1)\cdots 1 = k!$ permutations, and so the number of combinations of $k$ objects from $n$ objects will be ${n \choose k} = P(n,k)/k!=\frac{n!}{k!(n-k)!}.$ We refer to this quantity in words as "n choose k." The quantity ${n \choose k}$ is the number of subsets of size $k$ from a set of size $n$.
+
+Write a function called `chos` that calculates ${n \choose k}$ based on the `fac` function.
+This function should have if conditions for the cases of $k<0$ and $n<k$.
+```{r}
+chos <- function(n,k){
+  num = fac(n)
+  denom = fac(k) * fac(n - k)
+  
+  return(num / denom)
+}
+```
+
+
+The built-in R functions `factorial` and `choose` calculate factorials and combinations.
+
+```{r}
+choose(8,2)
+factorial(4)
+```
+
+You can use these built-in functions to double-check the results from your functions.
+```{r check}
+chos(8,2)
+fac(4)
+```
+
+## Binomial Distribution
+
+We use the **binomial distribution** to model the results of binomial experiments. We assume that we are repeating the exact same experiment $n$ times, that the repetitions of the experiment are independent, and that there are two possible outcomes of the experiment: success $(1)$ and failure $(0).$ We can model coin tosses, die rolls, football seasons, and many other scenarios using the binomial distribution. 
+
+If we run a binomial experiment with $n$ repetitions and probability $p$ of success at each repetition, then the chance of exactly $x$ successes is 
+${n \choose x}p^x(1-p)^{n-x}$ if $x$ is a whole number between $0$ and $n$ inclusive, and $0$ otherwise. The R command to calculate this probability is `dbinom(x,n,p)`. The beginning letter 'd' refers to **density**, which is the probability of a specific value for discrete (whole number) distributions like the binomial or hypergeometric distributions. If we want the chance of $x$ or fewer successes, them we can use the R command `pbinom(x,n,p)`. The beginning letter 'p' refers to probability for any distribution. Note the `pnorm(z)` gives the probability that a random variable with a standard normal distribution will have a value that is $z$ or less. This is the area in the left tail. Beginning letters 'q' and 'r' before a distribution refer to quantiles and random samples. The value `qbinom(0.75,10,0.5)` gives the $75^{th}$ percentile for the number of heads in $10$ tosses of a fair coin. This means that there there is a roughly $75\%$ chance that the the number of heads is that value or smaller. The R statement `sample = rbinom(100,10,0.5)` creates $100$ independent samples where you toss a fair coin $10$ times and record the number of heads.   
+
+Suppose that we toss a loaded coin with a $30\%$ chance of heads $7$ times and let $X$ be the number of heads. What command would you use to determine the chance that $X=1$? What about the chance that $X <= 2$ or that $X > 3$? How can we calculate the chance that $X$ is between $4$ and $6$, inclusive?
+
+```{r binom1}
+# Chance that X = 1
+dbinom(1, 7, 0.3)
+
+# Chance that X <= 2
+pbinom(2, 7, 0.3)
+
+# Chance that X > 3
+# NOTE: We want P(X > 3) = 1 - P(X <= 3)
+less_or_equal_3 = pbinom(3, 7, 0.3)
+1 - less_or_equal_3
+
+# Chance that X is between 4 and 6, inclusive
+# NOTE: P(4 <= X <= 6) = P(X <= 6) - P(X <= 4) + P(X = 4)
+less_or_equal_6 = pbinom(6, 7, 0.3)
+less_or_equal_4 = pbinom(4, 7, 0.3)
+equal_4 = dbinom(4, 7, 0.3)
+
+less_or_equal_6 - less_or_equal_4 + equal_4
+```
+
+
+
+
+## Binomial Distribution Exercises
+These exercises provide extra practice, but you don't need to do them in lab. They might appear on a homework assignment.
+
+Suppose the defect rate of a computer chip is $0.08$. 
+You randomly select $10$ computer chips from a infinite pool. Give R commands to calculate the following:
+
+1. The probability of having exactly 2 defective chips?
+
+```{r}
+dbinom(2, 10, 0.08)
+```
+
+2. The probability of having at least 2 defective chips?
+```{r}
+# NOTE: At least 2 defective chips suggests we want P(X >= 2)
+# Thus, we compute 1 - P(X <= 1).
+1 - pbinom(1, 10, 0.08)
+```
+
+3. There is a roughly $80\%$ chance that the number of defects is at most what value?
+```{r}
+qbinom(0.8, 10, 0.08)
+```
+
+4. Generate five random numbers representing different repetitions of this experiment.
+```{r}
+# Set seed for replicability
+set.seed(0210)
+rbinom(5, 10, 0.08)
+```
+
+
+## Hypergeometric Distribution
+
+In Binomial Distribution, we assume that the chance of success is the same and we can repeat the experiment $N$ times in an identical.
+That is not the case in many scenarios. The chance of drawing a spade from a deck changes depending on how many cards we have drawn without replacement and what suits they are.
+We have a total of $52$ cards in the deck, with $13$ spades and $39$ non-spades. Suppose that we deal out $13$ cards and want to know the chance that our hand will have exactly $4$ spades. This probability will be: 
+
+$$\frac{{13 \choose 4}{39 \choose 9}}{{52 \choose 13}}$$
+This is an example of the **Hypergeometric Distribution** and we use the `hyper` family of functions in R to work with this distribution. The command `dhyper(x,m,n,k)` calculates the chance of drawing exactly $x$ spades if there are $m$ spades and $n$ non-spades in the deck and you are drawing $k$ cards. Hence the chance of drawing exactly $4$ spades will be:
+
+```{r hyper}
+round(dhyper(x = 4,m = 13 ,n = 52-13,k = 13),2)
+```
+
+The command `phyper(x,m,n,k)` calculates the chance of drawing $x$ or fewer spades in the context above. Can you use `phyper` to calculate the chance of drawing $6$ or more spades?
+```{r hyper2}
+# Chance of 6 or more spades
+# Note, we are interested in P(X >= 6), so we compute 1 - P(X <= 5).
+1 - phyper(5, m = 13, n = 39, k = 13)
+```
+
+We can also use `qhyper(q,m,n,k)` to get the $q^{th}$ percentile for the number of spades. The $90^{th}$ percentile would be 
+```{r hyper3}
+qhyper(0.9,13,39,13)
+```
+
+The code below simulates the process of drawing a $13$ card hand $20$ times and counts the number of spades for each hand.
+```{r hyper4}
+# Set seed for replicability
+set.seed(0210)
+hands = rhyper(20,13,39,13)
+print(hands)
+```
+
+## Hypergeometric related functions
+You use the Binomial Distribution when you are sampling with replacement and the Hypergeometric Distribution when you are sampling without replacement.
+
+Suppose that there are $20$ balls in an urn, with $13$ red balls and $7$ black balls. You pick three balls randomly from the urn without replacement.
+
+What is the probability of having exactly $2$ red balls?
+```{r}
+# Exactly 2 red balls
+dhyper(x = 2, m = 13, n = 7, k = 3)
+```
+
+What is the probability of having $1$ or fewer red balls?
+
+```{r}
+# One or fewer red balls
+# Two possible solutions:
+
+# Using phyper
+phyper(1, m = 13, n = 7, k = 3)
+
+# Using dhyper
+dhyper(0, m = 13, n = 7, k = 3) + dhyper(1, m = 13, n = 7, k = 3)
+
+```
+
+What is the $40^{th}$ percentile for the number of red balls?
+```{r}
+# 40th percentile for number of red balls
+qhyper(0.40, m = 13, n = 7, k = 3)
+```
+
+Generate five random values for the number of red balls.
+```{r}
+rhyper(5, m = 13, n = 7, k = 3)
+```
+
+## Hypergeometric Distribution Exercises
+These exercises provide extra practice, but you don't need to do them in lab. They might appear on a homework assignment.
+
+Calculate the following probabilities for multiple draws without replacement from a deck of cards:
+
+5. Probability of getting exactly two $4$'s when drawing $10$ cards.
+```{r}
+# A couple solutions possible
+
+# Using binomial coefficients
+(choose(4, 2) * choose(48, 8)) / (choose(52, 10))
+
+# Using dhyper
+dhyper(x = 2, m = 4, n = 48, k = 10)
+```
+
+6. Probability of getting at least $6$ clubs when drawing $20$ cards.
+```{r}
+# A few solutions still possible:
+
+# Using vectorization + dhyper
+x = 6:20
+probs = dhyper(x, m = 13, n = 39, k = 20)
+sum(probs)
+
+# Using phyper: P(X >= 6) = 1 - P(X <= 5)
+1 - phyper(5, m = 13, n = 39, k = 20)
+
+# Using vectorization + binomial coefficients 
+x = 6:20
+probs2 = (choose(13, x) * choose(39, 20 - x)) / (choose(52, 20))
+sum(probs2)
+```
+
+7. Median number of spades when drawing $13$ cards.
+```{r}
+# Arguably only one good solution this time *sadge*
+qhyper(p = 0.5, m = 13, n = 39, k = 13)
+
+```
+
+## Simulate Discrete Random Variables
+Let's consider the following random variable:
+
+$$
+\begin{aligned}
+X &= 1 \qquad \text{with probability}\quad 0.2;\\
+ & = 2 \qquad \text{otherwise}.
+\end{aligned}
+$$
+
+How can we simulate $X$? One way would be to use the `runif` function that we learned about previously. This function generates a random value between $0$ and $1$, and we know that there is a $0.2$ chance that this value is less than $0.2$. 
+
+```{r simdis1}
+# Set seed for replicability
+set.seed(0210)
+Y = runif(1)
+#X has a 0.2 chance of 1 and 0.8 chance of 2
+if (Y <= 0.2)
+  {
+  X=1
+} else 
+  {
+  X=2
+}
+print(X)
+```
+
+Suppose that we want to simulate many independent values of $X$. One way to do it would be in a loop as with the function `simX` below
+```{r simdis2}
+# Set seed for replicability
+set.seed(0210)
+#Simulates n independent values of X
+simX = function(n) {
+  #Initializes X
+  X=c()
+  for (i in 1:n) {
+    Y = runif(1)
+    if (Y <= 0.2) 
+    {
+      X = c(X,1)
+    } else
+    {
+      X = c(X,2)
+    }
+  }
+  return(X)
+}
+
+print(simX(10))
+```
+
+**TIP** Note that previously we used a different notation to append values to a list. The following `simX` function is probably more familiar:
+
+```{r}
+set.seed(0210)
+
+simX = function(n) {
+  # Initialize X
+  X = c()
+  for (i in 1:n) 
+  {
+    Y = runif(1)
+    if (Y <= 0.2) 
+    {
+      X[i] = 1
+    } else {
+      X[i] = 2
+    }
+  }
+  return(X)
+}
+print(simX(10))
+```
+
+They do the exact same thing (in fact the second version is very slightly more efficient).
+
+It turns out that R is inefficient with loops but more efficient with vectors. We can "vectorize" the process of simulating $X$ as follows. Firstly, we can use the fact that `runif(n)` will generate a vector of $n$ independent random numbers between $0$ and $1$. Secondly, we can use vector logical arithmetic in R. If `V` is a vector of numbers, then the logical expression `V <= 0.2` will produce a vector of `TRUE` and `FALSE` values. The values in `V` that are less than or equal to `0.2` will produce a `TRUE` value and the other values a `FALSE` value. If we multiply a vector of `TRUE` and `FALSE` values by a number, then R converts `TRUE` to `1` and `FALSE` to `0`. Hence the expression `1*(V <= 0.2)` will produce a vector with `1` in the places where the values of `V` were at most `0.2` and `0` in the other places. Similarly, the expression `1*(V <= 0.2) + 2*(V > 0.2)` will produce a vector with `1` in the places where the values of `V` were at most `0.2` and `2` in the places where the values of `V` were greater than `0.2`. See the code below.
+
+```{r simdis3}
+# Set seed for replicability
+set.seed(0210)
+Y = runif(10)
+print(Y)
+print(1*(Y <= 0.2) + 2*(Y > 0.2))
+```
+
+We can now vectorize the `simX` function. Notice how using vectors streamlines the function.
+
+```{r simdis4}
+# Set seed for replicability
+set.seed(0210)
+#Simulates n independent values of X
+simX = function(n) {
+  Y = runif(n) #n independent random values between 0 and 1
+  return(1*(Y <= 0.2) + 2*(Y > 0.2))
+}
+
+print(simX(10))
+```
+
+If we can think of $X$ in terms of draws from a box, then we can use the `sample` function to simulate $X$. The format of the sample function is `sample(data, size, replace = FALSE, prob = NULL)`. The value `data` is a vector giving the contents of the box, `size` represents the number of samples you want to take from the box, `replace` indicates whether you are drawing with or without replacement (default without), and `prob` gives a vector of probabilities if you want to assign different probabilities to the numbers in $X$. The default is not to give a value for `prob`.
+
+We can think of $X$ above as draws with replacement from a box with one $1$ and four $2$'s. Hence we can write the simX function as:
+
+```{r simdis5}
+# Set seed for replicability
+set.seed(0210)
+#Simulates n independent values of X
+simX = function(n) {
+  return(sample(c(1,2,2,2,2),n,replace=TRUE))
+  #Note that could have also used sample(c(1,2),n,replace=TRUE,prob = c(0.2,0.8))
+}
+
+print(simX(10))
+```
+
+## Random Variable Simulation Exercises
+These exercises provide extra practice, but you don't need to do them in lab. They might appear on a homework assignment.
+
+Consider the random variable $Y$ described as follows:
+$$
+\begin{aligned}
+Y & = -5 \qquad \text{with probability}\quad 0.2;\\
+ & = 3 \qquad \text{with probability}\quad 0.1;\\
+ & = 8 \qquad \text{with probability}\quad 0.3;\\
+ & = -7 \qquad \text{with probability}\quad 0.4.
+\end{aligned}
+$$
+
+Write functions `simY` to simulate $n$ independent values of $Y$ using:
+
+8. a loop,
+```{r}
+
+loopY = function(n) {
+  # Initialize X
+  Y = c()
+  for (i in 1:n) 
+  {
+    x = runif(1)
+    if (x <= 0.2) {
+      Y[i] = -5
+    } else if (x > 0.2 & x <= 0.3) {
+      Y[i] = 3
+    } else if (x > 0.3 & x <= 0.6) {
+      Y[i] = 8
+    } else {
+      Y[i] = -7
+    }
+  }
+  return(Y)
+}
+
+set.seed(82803)
+loopY(10)
+```
+
+9. vector arithmetic, and
+```{r}
+set.seed(82803)
+n = 10
+Y = runif(10)
+vecY = -5 * (Y <= 0.2) + 3 * (0.2 < Y & Y <= 0.3) + 8 * (0.3 < Y & Y <= 0.6) - 7 * (0.6 < Y & Y <= 1.0)
+vecY
+```
+
+
+10. the `sample` function.
+```{r}
+set.seed(82803)
+sampleY = function(n) {
+  return(sample(c(-5, -5, 3, 8, 8, 8, -7, -7, -7, -7), n, replace=TRUE))
+}
+
+print(sampleY(10))
+```
+
+
+
+## Recursion (Enrichment Material)
+
+*Recursion* is a technique wherein a function calls itself to solve a smaller instance of a problem until a base case is reached. Computing factorials may be accomplished using recursion.
+
+```{r}
+fac <- function(n) {
+  
+  if (n == 1) {
+    return(1)
+  }
+  
+  return(n * fac(n-1))
+}
+
+fac(20)
+```
+
+This may look confusing: we are using the fac function in the fac function! We can escape circular logic by defining our *base case*. In this example, the base case is reached once the input is 1; in that case, 1! = 1, so that's what we return. Otherwise, we return n * fac(n - 1). The n - 1 will decrement all the way down to one, at which time we go back up the recursion tree and compute all the products one by one.
+
+Another very good use of recursion is in computing the Fibonacci numbers. Recall that, at the beginning of lab 5, we sought to compute the Fibonacci numbers. The solution was given by:
+
+```{r fibo}
+#The function fibo finds the nth Fibonacci number
+fibo = function(n) {
+  #fibonacci stores the Fibonacci numbers up to the nth number
+  fibonacci = c(1,1)
+  
+  for (i in 3:n ) {
+    fibonacci[i] = fibonacci[i - 1] + fibonacci[i - 2]
+  }
+  return (fibonacci[n]) #The nth Fibonacci number
+}
+
+# Now test the code
+# Put code here to print the answer to the 15th Fibonacci number
+# The answer should be 610!
+print(fibo(15))
+
+```
+
+Exercise: rewrite the foregoing code using recursion.
+
+```{r recursive_fibo}
+recursive_fibo = function(n) {
+  
+  if (n == 0) {
+    return(0)
+  } else if (n == 1) {
+    return(1)
+  } else {
+    return(recursive_fibo(n - 1) + recursive_fibo(n - 2))
+  }
+}
+
+recursive_fibo(15)
+```
+
+A funny visual example of recursion from a Dutch cocoa product called Droste in 1904:
+
+```{r droste, out.width="50%"}
+knitr::include_graphics("Droste.JPG")
+```
+

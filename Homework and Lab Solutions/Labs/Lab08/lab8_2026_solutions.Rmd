@@ -1,0 +1,469 @@
+---
+jupyter:
+  jupytext:
+    formats: ipynb,Rmd
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.14.1
+  kernelspec:
+    display_name: R
+    language: R
+    name: ir
+output:
+  html_document:
+    df_print: paged
+---
+
+# Lab 8
+
+
+## Estimating a Probability via Simulation -- Example 1
+
+In this part of the lab, we will use computer simulation to estimate a probability.
+
+Suppose there are two boxes, $A$ and $B$.  Box $A$ contains tickets ${1,2,3,4,5}$ and box $B$ contains tickets ${1,3,5}$.  Let $X$ be a random draw from $A$ and $Y$ be a random draw from $B$.  Let $Z = X + Y$.  What is the probability that $Z$ is equal to $5, 6,$ or $7$?  
+
+We will answer this question in two ways: (1) Exactly, by enumerating all possible outcomes; and (2) by computer simulation.
+
+
+### Exact calculation
+
+Calculate the exact probability that $Z$ is equal to $5, 6,$ or $7$.  Hint: there are a total of $5\times 3 = 15$ possible outcomes.  
+
+
+**Answer**:
+
+$\frac{7}{15}$
+
+
+### Computer Simulation
+
+You will now write code to estimate the probability using computer simulation.
+
+
+#### Step 1: Simple simulation
+
+Using the `sample` command, write code that generates a random number $X$, a random number $Y$, and the sum $Z$.  Then print $Z$.  
+
+```{r}
+## Write your code here
+A_box = c(1, 2, 3, 4, 5)
+B_box = c(1, 3, 5)
+
+X_draw = sample(A_box, 1)
+Y_draw = sample(B_box, 1)
+
+Z = X_draw + Y_draw
+print(Z)
+```
+
+#### Step 2: Repeating the simulation
+
+Now create a `for` loop that runs the above code $100$ times and stores the result in a vector called $Z_{\text{result}}$ (or something similar). Then, produce a histogram of $Z_{\text{result}}$ (don't worry about the breaks). You will want to copy and paste your above code into a `for` loop.
+
+```{r}
+## Write your code here
+Z_results = c()
+for (i in 1:100) {
+  A_box = c(1, 2, 3, 4, 5)
+  B_box = c(1, 3, 5)
+  
+  X_draw = sample(A_box, 1)
+  Y_draw = sample(B_box, 1)
+  
+  Z_results[i] = X_draw + Y_draw
+}
+
+hist(Z_results)
+```
+
+Run the above code a few times. Is the distribution that you obtained the same? Why?
+
+Now change the for loop to run the above code $10,000$ times (it might take a second). Is the distribution that you obtained the same? Why?
+
+**Pro Tip!** The phenomenon you are observing is called "convergence in distribution".
+
+#### Step 3: Counting the times $Z$ equals $5, 6,$ or $7$.
+
+Now, we will compute the probability that $Z$ equals $5$, $6$, or $7$. Define a variable called `count` and set it equal to zero. Then, using a `for` loop and an `if` statement, count the number of times that $Z$ equals $5$, $6$, or $7$. When the `for` loop finishes, define a variable called `estimated_probability` that computes the desired probability and print it.
+
+First, use `100` repetitions in your for loop. Then, try `10000` repetitions in your for loop. Run the code several times when using `100` and `10000` repetitions. What do you notice?
+
+```{r}
+## Write your code here
+count = 0
+reps = 10000
+for (i in 1:reps) {
+  A_box = c(1, 2, 3, 4, 5)
+  B_box = c(1, 3, 5)
+  
+  X_draw = sample(A_box, 1)
+  Y_draw = sample(B_box, 1)
+  Z_result = X_draw + Y_draw
+  
+  if (Z_result == 5 | Z_result == 6 | Z_result == 7) {
+    count = count + 1
+  }
+}
+
+estimated_probability = count / reps
+print(estimated_probability)
+```
+
+#### Step 4: Vectorizing the probability estimation (Hard)
+
+Can you repeat step 3 without using a loop? Note that the `sample` command allows you to pick more than one sample, and you can create $Z$ from $X$ and $Y$ using vector arithmetic. The command `W = 1*(Z %in% c(5,6,7))` creates a vector $W$ with value $1$ if the corresponding value of $Z$ is $5,6,$ or $7$, and $0$ otherwise. The value `sum(W)` will now represent the number of `1`'s in $W$, which is the number of values of $Z$ that were $5,6,$ or $7$.
+
+```{r}
+## Write your code here
+reps = 1000000
+X_draws = sample(A_box, reps, replace=TRUE)
+Y_draws = sample(B_box, reps, replace=TRUE)
+Z_results = X_draws + Y_draws
+
+W = 1 * (Z_results %in% c(5, 6, 7))
+
+estimated_probability = sum(W) / reps
+print(estimated_probability)
+```
+
+Note that this code is slightly more efficient; you may be able to increase the number of reps to `100000` or `1000000` without slowing down your computer much.
+
+## Estimating a Probability via Simulation -- Example 2
+
+This part of the lab is similar to the preceding part, although the example is slightly different.
+
+Suppose there are three boxes, $A, B,$ and $C$.  Box $A$ contains tickets ${-2, -1, 0, 1, 2}$, box $B$ contains tickets ${-1,2}$, and box $C$ contains tickets ${0, 1}$.  Let $X$ be a random draw from $A$, $Y$ be a random draw from $B$, and $Z$ be a random draw from $C$.  Let $U = XY + Z$.  What is the probability that $U$ is equal to $0$?  
+
+We will answer this question in two ways: (1) Exactly, by enumerating all possible outcomes; and (2) by computer simulation.
+
+
+### Exact calculation
+
+Calculate the exact probability that $U$ is equal to $0$.  
+
+
+**Answer**:
+
+$\frac{3}{20}$
+
+
+### Computer Simulation
+
+You will now write code to find the probability using computer simulation.
+
+
+#### Step 1: Simple simulation
+
+Using the `sample` command, write code that generates a random number $X$, a random number $Y$, a random number $Z$, and the random number $U$.  Then print $U$.  
+
+```{r}
+## Write your code here
+A_box = c(-2, -1, 0, 1, 2)
+B_box = c(-1, 2)
+C_box = c(0, 1)
+
+X_draw = sample(A_box, 1)
+Y_draw = sample(B_box, 1)
+Z_draw = sample(C_box, 1)
+
+U = X_draw * Y_draw + Z_draw
+print(U)
+```
+
+#### Step 2: Repeating the simulation
+
+Now create a `for` loop that runs the above code $100$ times and stores the result in a vector called $U_{\text{result}}$ (or something similar). Then, produce a histogram of $U_{\text{result}}$ (don't worry about the breaks). You will want to copy and paste your above code into a `for` loop. Run this code several times to see what happens.
+
+```{r}
+## Write your code here
+U_results = c()
+for (i in 1:10000) {
+  A_box = c(-2, -1, 0, 1, 2)
+  B_box = c(-1, 2)
+  C_box = c(0, 1)
+  
+  X_draw = sample(A_box, 1)
+  Y_draw = sample(B_box, 1)
+  Z_draw = sample(C_box, 1)
+  
+  U_results[i] = X_draw * Y_draw + Z_draw
+}
+
+hist(U_results)
+```
+
+Now run the above code with `10000` iterations of your for loop. Do this several times. What happens?
+
+#### Step 3: Counting the times that $U$ equals $0$.
+
+Now, we will compute the probability that $U$ equals $0$. Define a variable called `count` and set it equal to zero. Then, using a `for` loop and an `if` statement, count the number of times that $U$ equals $0$. When the `for` loop finishes, define a variable called `estimated_probability` that computes the desired probability and print it.
+
+First, use `100` repetitions in your for loop. Then, try `10000` repetitions in your for loop. Run each several times.
+
+```{r}
+## Write your code here
+count = 0
+reps = 10000
+for (i in 1:reps) {
+  A_box = c(-2, -1, 0, 1, 2)
+  B_box = c(-1, 2)
+  C_box = c(0, 1)
+  
+  X_draw = sample(A_box, 1)
+  Y_draw = sample(B_box, 1)
+  Z_draw = sample(C_box, 1)
+  
+  U_result = X_draw * Y_draw + Z_draw
+  
+  if (U_result == 0) {
+    count = count + 1
+  }
+}
+
+estimated_probability = count / reps
+print(estimated_probability)
+
+```
+
+#### Step 4: Vectorize the probability estimation
+
+Write code to estimate the probability that $U$ equals $0$ without using a loop (Hint: you should not use the `%in%` operator. Instead, write something like `1 * (U == 0)`).
+
+```{r}
+## Write your code here
+reps = 10000
+X_draws = sample(A_box, reps, replace=TRUE)
+Y_draws = sample(B_box, reps, replace=TRUE)
+Z_draws = sample(C_box, reps, replace=TRUE)
+
+U_results = X_draws * Y_draws + Z_draws
+
+W = 1 * (U_results == 0)
+
+estimated_probability = sum(W) / reps
+print(estimated_probability)
+```
+
+## What is the mean and much variation is there in these probability estimates?
+
+You will get a slightly different answer each time that you use simulation to estimate a probability. The purpose of this part of the lab is to use simulation to estimate this variation. The function `simprobU0` below takes the number `n` of draws as an input and produces an estimate for the probability that $U=0$ based on the `n` draws as an output.
+
+```{r}
+#Estimates P(U=0) based on n draws
+simprobU0 =  function(n) {
+  X = sample(c(-2,-1,0,1,2),n,replace=TRUE)
+  Y = sample(c(-1,2),n,replace=TRUE)
+  Z = sample(c(0,1),n,replace=TRUE)
+  U = X*Y + Z
+  return(mean(U==0))
+}
+```
+
+Let us use `simprobU0` now to estimate the variation in the probabilities if we repeat $100$ times the process of estimation the probability that $U=0$ based on $n=10$ draws. We will use the standard deviation to measure variation. You can do this with a loop that repeats $100$ times, calls `simprobU0`, and adds the probability estimate to a vector of probability estimates. 
+
+```{r}
+## Write code that creates a vector sims that consists of 100 probability estimates based
+## on 10 draws.
+n = 10000
+sims = c()
+for (i in 1:100) {
+  sims[i] = simprobU0(n)
+}
+
+# Remove the # from the two lines below once you have completed the code
+print(mean(sims))
+print(sd(sims))
+```
+
+What do you notice about the mean? Is it close to the true probability? What about the standard deviation? Is the standard deviation large compared to the mean?
+
+**Pro Tip**: We can vectorize by using `sapply` with the command
+
+`sims=sapply(seq(100),function(x){return(simprobU0(10))})`. This command runs the function defined as `function(x){return(simprobU0(10))}` for each value in the vector `seq(100)`. This produces a vector `sims` with $100$ probability estimates based on $10$ draws.
+
+The code below increases the number of draws from $10$ to $10,000$ in units of $10$ and graphs the means and standard deviations as the number of draws increases. What do you notice about the means and the standard deviations?
+
+```{r}
+# Write code that lets the number of draws vary from 10 to 10000 in units of 10
+# and calculates the mean and standard deviation from 100 repetitions.
+means = c() #The means
+sds = c() #The standard deviations
+draws = c()
+for (i in seq(10,10000,10)) {
+  sims = sapply(seq(100),function(x){return(simprobU0(i))})
+  draws = c(draws,i)
+  means = c(means,mean(sims))
+  sds = c(sds,sd(sims))
+}
+
+plot(draws,means,xlab="Draws",ylab="Mean",pch=16)
+plot(draws,sds,xlab="Draws",ylab="SD",pch=16)
+```
+
+If the relationship between the draws and the standard deviation is of the form $SD = K*Draws^l$ for some constants $K$ and $l$, then $log(SD)=log(K) + l \cdot log(Draws)$. If we graph $log(Draws)$ on the x-axis and $log(SD)$ on the y-axis, then we should see a linear relationship. What do we see in the following graph? What is the slope of this line?
+
+```{r} 
+plot(log(draws),log(sds),xlab="log(Draws)",ylab="log(SD)",pch=16)
+grid()
+```
+
+We can think of this problem in terms of a box model where the box has $p$ percent $1$'s ($15\%$ in this case) and $1-p$ percent $0$'s. We know that the expected value of the mean of $n$ draws, which is the estimated probability that $U=0$, will be $p$, and the SD $\sqrt{\frac{p(1-p)}{n}}$. Taking the log of both sides gives $\log(SD)=\frac{1}{2}\log(p)+\frac{1}{2}\log(1-p)-\frac{1}{2}log(n)$. The slope of the line above should be $-\frac{1}{2}$. This is a special case of the **square root law**.
+
+## Review Exercises
+
+**These do not need to be completed as part of the lab.**
+
+The review exercises are for additional practice.  They may appear on exams or on homework assignments, but it is not necessary to complete them as part of the lab assignment.
+
+
+1\. Consider the following code.  What is the probability the output is TRUE?
+
+```{r}
+box1 = c(3,5,7)
+box2 = c(-1,1)
+x = sample(box1, 1)
+y = sample(box2, 1)
+print(x+y == 6)
+```
+
+The code draws one ticket from `box1` $= \{3, 5, 7\}$ and one from `box2` $= \{-1, 1\}$. There are $3 \times 2 = 6$ equally likely pairs:
+
+| $x$ | $y$ | $x + y$ | $x + y = 6$? |
+|:---:|:---:|:---:|:---:|
+| 3 | $-1$ | 2 | FALSE |
+| 3 | 1 | 4 | FALSE |
+| 5 | $-1$ | 4 | FALSE |
+| 5 | 1 | **6** | **TRUE** |
+| 7 | $-1$ | **6** | **TRUE** |
+| 7 | 1 | 8 | FALSE |
+
+Two of the six pairs give TRUE, so
+
+$$P(\text{TRUE}) = \frac{2}{6} = \frac{1}{3}$$
+
+2\. Consider the following code.  The output will be approximately equal to what number?
+
+```{r}
+box1 = c(3,5,7)
+box2 = c(-1,1)
+count = 0
+for (i in 1:10000)
+    {
+    x = sample(box1, 1)
+    y = sample(box2, 1)
+    if (x+y == 6) count = count + 1
+}
+print(count / 10000)
+```
+
+$$\frac{\texttt{count}}{10000} \approx \frac{1}{3} \approx 0.333$$
+
+3\. Consider again the code in problem 2.  Every time you run the code, you will get a slightly different answer.  Typically, about how far off will the output of the code be from the answer you gave for problem 2?
+
+Think of each trial as drawing a ticket from a box. 1 if $x + y = 6$ and 0 if not. The box has a fraction $p = \frac{1}{3}$ of 1s and $1 - p = \frac{2}{3}$ of 0s.
+
+For a box of only 0s and 1s, a Bernoulli dist, the box SD is
+
+$$\text{box SD} = \sqrt{p(1-p)} = \sqrt{\frac{1}{3} \cdot \frac{2}{3}} = \sqrt{\frac{2}{9}} \approx 0.4714$$
+
+The output is the average of $n = 10000$ draws so ...
+
+$$SE = \frac{\text{box SD}}{\sqrt{n}} = \frac{0.4714}{\sqrt{10000}} = \frac{0.4714}{100} \approx 0.0047$$
+
+So the output is typically off from $\frac{1}{3}$ by about $0.0047$.
+
+4\. Consider the following code.  The output will be approximately equal to what number?
+
+```{r}
+box1 = c(3,5,7)
+box2 = c(-1,0,1)
+count = 0
+for (i in 1:10000)
+    {
+    x = sample(box1, 1)
+    y = sample(box2, 1)
+    if (x*y < 4) count = count + 1
+}
+print(count / 10000)
+```
+
+`box2` $= \{-1, 0, 1\}$, so there are $3 \times 3 = 9$ equally likely pairs:
+
+| $x$ | $y$ | $xy$ | $xy < 4$? |
+|:---:|:---:|:---:|:---:|
+| 3 | $-1$ | $-3$ | Yes |
+| 5 | $-1$ | $-5$ | Yes |
+| 7 | $-1$ | $-7$ | Yes |
+| 3 | 0 | 0 | Yes |
+| 5 | 0 | 0 | Yes |
+| 7 | 0 | 0 | Yes |
+| 3 | 1 | 3 | Yes |
+| 5 | 1 | 5 | No |
+| 7 | 1 | 7 | No |
+
+Seven of the nine pairs meet condition of $xy < 4$ so the output is about
+
+$$P(xy < 4) = \frac{7}{9} \approx 0.778$$
+
+5\. Consider again the code in problem 4.  Every time you run the code, you will get a slightly different answer.  Typically, about how far off will the output of the code be from the answer you gave for problem 4?
+
+Each run of the loop is like a draw from a box with 7/9 of the tickets equal to 1 (when x * y < 4) and 2/9 equal to 0. The SD of the box is $\sqrt{(7/9)(2/9)} \approx 0.416$. The output is the average of 10,000 draws, so its SE is
+
+Same thing to problem 3 but now with $p = \frac{7}{9}$:
+
+$$\text{box SD} = \sqrt{\frac{7}{9} \cdot \frac{2}{9}} = \sqrt{\frac{14}{81}} \approx 0.4157$$
+
+$$SE = \frac{0.4157}{\sqrt{10000}} = \frac{0.4157}{100} \approx 0.0042$$
+
+So the output is typically off from $\frac{7}{9}$ by about $0.0042$.
+
+6\. Consider the following code.  The output will be approximately equal to what number?
+
+```{r}
+box1 = c(3,5,7)
+box2 = c(-1,1)
+not_really_a_count = 0
+for (i in 1:10000)
+    {
+    x = sample(box1, 1)
+    y = sample(box2, 1)
+    if (x+y == 6) not_really_a_count = not_really_a_count + 1
+    if (x+y == 8) not_really_a_count = not_really_a_count + 2
+}
+print(not_really_a_count / 10000)
+```
+
+| $x$ | $y$ | $x + y$ | Amount added |
+|:---:|:---:|:---:|:---:|
+| 3 | $-1$ | 2 | 0 |
+| 3 | 1 | 4 | 0 |
+| 5 | $-1$ | 4 | 0 |
+| 5 | 1 | 6 | 1 |
+| 7 | $-1$ | 6 | 1 |
+| 7 | 1 | 8 | 2 |
+
+Each trial is like drawing a ticket from the box $\{0, 0, 0, 1, 1, 2\}$.
+
+$$\text{box average} = \frac{0 + 0 + 0 + 1 + 1 + 2}{6} = \frac{4}{6} = \frac{2}{3} \approx 0.667$$
+
+7\. Consider again the code in problem 6.  Every time you run the code, you will get a slightly different answer.  Typically, about how far off will the output of the code be from the answer you gave for problem 6?
+
+This box isn't just 0s and 1s, so the shortcut $\sqrt{p(1-p)}$ doesn't apply. So we gotta do some manual labor here and find SD directly using root mean square of the deviations from the average $\frac{2}{3}$.
+
+| Ticket | Deviation from $\frac{2}{3}$ | Squared deviation |
+|:---:|:---:|:---:|
+| 0 | $-\frac{2}{3}$ | $\frac{4}{9}$ |
+| 0 | $-\frac{2}{3}$ | $\frac{4}{9}$ |
+| 0 | $-\frac{2}{3}$ | $\frac{4}{9}$ |
+| 1 | $\frac{1}{3}$ | $\frac{1}{9}$ |
+| 1 | $\frac{1}{3}$ | $\frac{1}{9}$ |
+| 2 | $\frac{4}{3}$ | $\frac{16}{9}$ |
+
+$$\text{box SD} = \sqrt{\frac{\frac{4}{9} + \frac{4}{9} + \frac{4}{9} + \frac{1}{9} + \frac{1}{9} + \frac{16}{9}}{6}} = \sqrt{\frac{30/9}{6}} = \sqrt{\frac{5}{9}} \approx 0.745$$
+
+$$SE = \frac{\text{box SD}}{\sqrt{n}} = \frac{0.745}{\sqrt{10000}} = \frac{0.745}{100} \approx 0.0075$$
+
+So the output is typically off from $\frac{2}{3}$ by about $0.0075$.

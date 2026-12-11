@@ -1,0 +1,95 @@
+---
+title: "hw8"
+author: "Judy Wu"
+date: "2025-04-01"
+output: pdf_document
+---
+```{r}
+#RE16 Q5
+for (n in c(2,10,100,1000,10000)){
+  perc = c()
+  for (i in 1:1000){
+    data = sample(c(0,1),n,replace= TRUE, prob=c(0.99,0.01))
+    perc = c(perc,mean(data))
+  }
+  hist(perc,freq=FALSE)
+}
+
+```
+
+```{r}
+#RE16 Q6
+for (n in c(2,10,100,1000,10000)){
+  mean = c()
+  for (i in 1:1000){
+    data = sample(c(-15,0,0,0,0,2,2,2,2),n,replace= TRUE)
+    mean = c(mean,mean(data))
+  }
+  hist(mean,freq=FALSE)
+}
+
+```
+
+```{r}
+#RE16 Q8
+sim_sum = function(){
+  data = sample(c(1,2,3),3,replace=TRUE)
+  return(sum(data))
+}
+#Q9
+sum = 0
+for (i in 1:10000){
+  sum_data = sim_sum()
+  if(sum_data == 6){sum = sum + 1}
+}
+prob = sum/10000
+prob
+```
+
+```{r}
+#RE17 Q10
+set.seed(12345)
+group1 = rnorm(1000000,68,3)
+group2 = rnorm(1000000,70,3)
+group3 = rnorm(1000000,72,3)
+country = c(group1,group2,group3)
+
+#Part a
+means=c()
+for(i in 1:10000){
+  data = sample(country,150,replace=FALSE)
+  means = c(means,mean(data))
+}
+sd(means)
+```
+
+```{r}
+#Part b
+means = c()
+#choose group
+for (i in 1:10000){
+  group = sample(c(1,2,3),1)
+  if (group==1){
+    data = sample(group1,150,replace=FALSE)
+  }
+  else if(group==2){
+    data = sample(group2,150,replace=FALSE)
+  }
+  else{data = sample(group3,150,replace=FALSE)}
+  means = c(means,mean(data))
+}
+sd(means)
+```
+
+```{r}
+#Part c
+means = c()
+for (i in 1:10000){
+  data1= sample(group1,50,replace=FALSE)
+  data2= sample(group2,50,replace=FALSE)
+  data3= sample(group3,50,replace=FALSE)
+  data = c(data1,data2,data3)
+  means = c(means,mean(data))
+}
+sd(means)
+```

@@ -1,0 +1,484 @@
+---
+jupyter:
+  jupytext:
+    formats: ipynb,Rmd
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.14.1
+  kernelspec:
+    display_name: R
+    language: R
+    name: ir
+output:
+  html_document:
+    df_print: paged
+---
+
+# Lab 6
+
+In this lab we will learn about random numbers and `if` statements.  Below are brief tutorials, followed by some exercises.  You will walk through the tutorials and some additional examples in groups of 2-3, flagging down your GSI for help, if you need it. You will then complete the exercises.
+
+## Tutorial: Random numbers
+
+There are a lot of ways to make random numbers in R, but in this lab we will use only the very simplest.  We will use the `runif(n)` command, which gives us n random numbers between 0 and 1.  (Note: "runif" is short for "random uniform" and is usually pronounced "r-unif," not "run if.")  Here is an example:
+
+```{r}
+a = runif(1)
+b = runif(1)
+print(a)
+print(b)
+```
+
+Try re-running the code in the box above a few times (remember, you can re-run the code by selecting the box, and then typing ctl-enter).  What happens?
+
+
+## Tutorial: `If` Statements
+Suppose that we generated 10 random numbers between 0 and 1 and we counted how many numbers are greater than 0.5. How did we do that? We probably did something like what is below:
+
+1. Set the count to be 0 before we start counting the numbers
+2. For each random number, do the following:
+    * If the number is greater than 0.5, then add one to the count.
+
+We learned in previous labs that `for` loops allow us to repeat an action in `R`. We can also use `if` statements if we only want to do something under certain conditions. We will need to put the condition in round brackets and precede and end what we are going to do with a curly brace, just like with a loop: `if (condition) {do something}`. The R code to replicate the process above would be:
+
+```{r}
+#Generates a list of 10 random numbers
+random_list = runif(10)
+#Prints out the contents of the list
+print(random_list)
+#Counts the number of numbers in the list that are greater than 0.5
+count = 0   #No numbers yet greater than 0.5.
+#Loops through each number in the list and counts the numbers 
+#greater than 0.5
+for (random_number in random_list) {
+  if (random_number > 0.5) {
+    count=count + 1 #Adds 1 to the value of count
+  }
+}
+print(count)
+```
+
+Try re-running the code in the box above a few times.  What happens?
+
+Note:  We can also write `if` statements where we do something if the condition in the `if` statement is false. That's what the `else` statement does. 
+
+```{r}
+a = 1
+if (a > 2) {
+    print("a is bigger than 2.")
+}  else {
+    print("a is less than or equal to 2.")
+}
+```
+
+**NOTE:** YOU **MUST** PUT THE ELSE KEYWORD IMMEDIATELY AFTER THE BRACE THAT CLOSES THE FIRST IF, OR THE ABOVE CODE CHUNK WILL NOT WORK.
+
+The `else` statement can also have an embedded `if` statement. The following code creates a random number `test` and assigns the variable `cat` the value 0 if test is less than 0.1, 1 if test is greater than or equal to 0.1 and less than 0.5, 2 if test is greater than or equal to 0.5 and less than 0.9, and 3 if test is greater than or equal to 0.9. The symbols `&` and `|` mean "and" and "or".
+
+```{r}
+test = runif(1)
+print(test)
+cat = NA
+if (test < 0.1) {
+  cat = 0
+} else if (test >= 0.1 & test < 0.5) {
+  cat = 1
+  } else if (test >=0.5 & test < 0.9) {
+    cat = 2
+    } else if (test >= 0.9) {
+      cat = 3
+      }
+print(cat)
+```
+
+## More Examples
+
+We will do these together to help you appreciate the power of if/else statements! The solutions to these examples are provided at the end of this .Rmd file.
+
+1. Write code that will sum all of the even numbers from 1 to 1000. 
+
+**TIP:** You can use the %% operator to determine the remainder of a number after division. This is referred to as the 'modulo operator'. For instance, 32 % 2 == 0 since the remainder of dividing 32 by 2 is zero. On the other hand, 101 % 2 == 1, since the remainder after dividing 101 by 2 is 1.
+
+```{r}
+sum = 0
+
+for (i in 1:1000) {
+  if (i %% 2 == 0) {
+    sum = sum + i
+  }
+}
+
+print(sum)
+
+```
+
+2. Write code that prints "Go outside" if conditions `sunny` AND `warm` are TRUE AND `windy` OR `rainy` is FALSE. Otherwise, print "Stay inside"
+
+```{r}
+sunny = TRUE
+warm = TRUE
+windy = TRUE
+rainy = FALSE
+
+# One solution
+if (sunny == TRUE & warm == TRUE & (windy != TRUE | rainy != TRUE)) {
+  print("Go outside")
+} else {
+  print("Stay inside")
+}
+
+# Another solution
+if (sunny & warm & (!windy | !rainy)) {
+  print("Go outside")
+} else {
+  print("Stay inside")
+}
+
+```
+
+**TIP:**
+Note that the exclamation point (!) in R signifies "not". In particular, windy != TRUE is equivalent to saying "windy is not equal to TRUE", which is equivalent to saying "windy is FALSE".
+
+Moreover, notice that we don't even need the equals sign. If we know that windy is going to be a Boolean variable (TRUE/FALSE), then !windy means "not windy", which means "Whatever the variable windy is equal to (TRUE/FALSE), take the opposite (FALSE/TRUE)". In this case, if windy is TRUE, then !windy is FALSE, as desired.
+
+## Exercises
+
+
+Consider the following code:
+
+```{r}
+a = runif(1)
+print(a)
+```
+
+Answer the following questions in the space provided below in the text box.
+
+1. What are the smallest and biggest possible values of the output (the variable `a`)?
+
+The smallest possible value is 0 and the biggest possible value is 1. `runif(1)` always returns a number between 0 and 1.
+
+2. If you were to run this code 20 times, then what percentage of the time roughly do you think you would get a value less than 0.5?
+Roughly 50% of the time. Every value between 0 and 1 is equally likely in `runif`.
+
+3. Create a loop that will run the code 20  times.
+
+    * How many times and what percentage of the time was the value less than 0.5?
+    * What percentage of the time roughly do you think that the output will be less than 0.25?
+    * How many times and what percentage of the time was the value less than 0.25 when you ran the code 20 times?
+
+
+### Answers
+
+```{r}
+count = 0
+# n = 20 For the actual answer
+n = 1000 # For demonstration
+for (i in 1:n) {
+  a = runif(1)
+  if (a < 0.50) {
+    count = count + 1
+  }
+}
+
+print(count / n)
+```
+
+
+Now consider the following code:
+
+```{r}
+x1 = runif(1)
+x2 = runif(1)
+x3 = runif(1)
+x4 = runif(1)
+print(x1+x2+x3+x4)
+```
+
+Answer the following questions in the space provided below in the text box.
+
+4. What are the smallest and biggest possible values of the output?
+
+The smallest possible value is 0 and the biggest possible value is 4. Each of the four numbers is between 0 and 1, so their sum is between 0 + 0 + 0 + 0 = 0 and 1 + 1 + 1 + 1 = 4.
+
+5. If you ran the code many times, then what percentage of the time would the value be greater than 2. Just a guess is fine, but explain your thinking.  In particular, do you think the chance will be equal to 1/2, greater than 1/2, or less than 1/2?
+The chance should be equal to 1/2 (50%). The sum ranges from 0 to 4, and 2 is exactly in the middle. Each number is equally likely to be above or below 0.5, so a sum above 2 is just as likely as a sum below 2.
+
+
+6. Run the code 20 times using a loop, and determine the number and percentage of times you get a value less than 2.  Do the results seem to be in line with your expectations?
+```{r}
+n = 20
+count_less_2 = 0
+for (i in 1:n) {
+  x1 = runif(1)
+  x2 = runif(1)
+  x3 = runif(1)
+  x4 = runif(1)
+  if (x1 + x2 + x3 + x4 < 2) {
+    count_less_2 = count_less_2 + 1
+  }
+}
+
+print(count_less_2 / n * 100)
+```
+
+7. Run the code 1,000 times using a loop and use an if statement inside the loop to count the number of times that the value is less than 2. Determine the number and percentage of the times that you get a value greater than 2. How does this percentage compare to the percentage that you got when running the code 20 times. 
+```{r}
+n = 1000
+count_less_2 = 0
+for (i in 1:n) {
+  x1 = runif(1)
+  x2 = runif(1)
+  x3 = runif(1)
+  x4 = runif(1)
+  if (x1 + x2 + x3 + x4 < 2) {
+    count_less_2 = count_less_2 + 1
+  }
+}
+count_greater_2 = n - count_less_2
+print(count_less_2 / n * 100)
+print(count_greater_2 / n * 100)
+```
+
+8. What percentage of the time do you think that the output will be less than 1 if you run this code many times?  Just a guess is fine, but explain your thinking. In particular, do you think the chance will be equal to 1/4, greater than 1/4, or less than 1/4?
+The chance should be less than 1/4. For the sum to be less than 1, the average of the four numbers has to be less than 0.25, so all four numbers have to be small at the same time.
+That is unlikely, since the sum of four numbers tends to be near the middle, around 2.
+
+9. Run the code 1,000 times using a loop, and determine the number and percentage of times you get a value less than 1.  Do the results seem to be in line with your expectations?
+
+```{r}
+n = 1000
+count = 0
+
+for (i in 1:n) {
+  
+  # Student way
+  # x1 = runif(1)
+  # x2 = runif(1)
+  # x3 = runif(1)
+  # x4 = runif(1)
+  
+  # Simpler alternative
+  draws = runif(4)
+  iter_sum = sum(draws)
+  
+  if (iter_sum < 1) {
+    count = count + 1
+  }
+
+}
+
+print(count / n)
+
+```
+
+
+10. Write a function called `coin_flip` that simulates flipping a fair coin. The function returns "H" if the coin lands heads and "T" if the coin lands tails. 
+
+**TIP:** You do NOT need to give a function an argument! You can just leave it blank. Using the `runif` function, how can we simulate flipping a fair coin?
+
+**TIP:** You can place multiple `return` statements within a single function! In particular, you can provide a different return to each level of if/if else/else statements.
+
+```{r}
+example_function = function() {
+  
+  a = 0.5
+  if (a < 0.25) {
+    return("bloop")
+  } else {
+    return("bleep")
+  }
+}
+
+example_function()
+```
+
+```{r}
+# Simulates flipping a fair coin
+coin_flip = function() {
+
+  draw = runif(1)
+  if (draw < 0.5) {
+    return("H")
+  } else {
+    return("T")
+  }
+}
+
+coin_flip()
+```
+
+11. Write a loop that uses `coin_flip` to simulate flipping a fair coin 6 times and counts the number of heads. You will want to:
+
+  * Create a variable called `heads_count` and set it equal to 0.
+  * Create a `for` loop that repeats the following 6 times:
+    * Calls coin_flip to simulate flipping a coin once.
+    * If coin_flip returns "H", then increment the value of `heads_count`.   
+  * Print the value `heads_count`.
+  
+**TIP:**
+
+In general, if you want to assess whether one variable is equal to another using if statements, you can do something like the following:
+
+```{r}
+a = 2
+if (a == 2) {
+  print("a is 2")
+} else {
+  print("a is not 2")
+}
+```
+
+```{r}
+# Copy your code from coin_flip here.
+# Write your code to flip the coin 6 times here.
+n_flips = 6
+heads_count = 0
+for (i in 1:n_flips) {
+  flip_result = coin_flip()
+  if (flip_result == "H") {
+    heads_count = heads_count + 1
+  }
+}
+
+print(heads_count)
+```
+
+After you finish writing your code, run it at least 10 times to make sure it works.  You should always get a number between 0 and 6.  And you should get 2 or 3 fairly often, and 0 or 6 only rarely.  Is this what happens? 
+
+12. Write a loop to plot a histogram of running the entire experiment 1000 times (in other words, flip the coin 6 times 1000 times, each time recording the number of heads in 6 flips). What conclusions can you draw from the histogram you've produced?
+
+**TIP:** You will need a nested for loop (a for loop within a for loop) for this question. Do *NOT* use the same index variable for both loops! Note that for each run of the outer loop, the inner loop will run through 6 to 10 EVERY TIME!
+
+```{r}
+for (i in 1:5){
+  print(paste0("i = ", i))
+  for (j in 6:10) {
+    print(paste0("j = ", j))
+  }
+}
+```
+
+```{r}
+n_experiment = 1000
+n_flips = 6
+head_counts = rep(0, n_experiment)
+
+for (i in 1:n_experiment) {
+  
+  heads_count = 0
+  for (j in 1:n_flips) {
+    flip_result = coin_flip()
+    if (flip_result == "H") {
+      heads_count = heads_count + 1
+    }
+  }
+  head_counts[i] = heads_count
+}
+
+hist(head_counts)
+```
+
+Note: the resulting distribution is called a "binomial distribution", a distribution that you will become very familiar with while taking this class!
+
+## Review Exercises
+
+**These do not need to be completed as part of the lab.**
+
+The review exercises are for additional practice.  They may appear on exams, or on homework assignments.  But it is not necessary to complete them as part of the lab assignment.
+
+
+1\. Create a function called coin_flip6 that flips a fair coin 6 times and returns the number of heads. Run this function 1,000 times, and store the results from the simulation in a vector. Create a histogram for the vector using -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, and 6.5 as break points. You can initialize a variable flip to store the results of the simulation with the code `flip = c()`. This assigns flip to be an empty vector before you run the loop.
+
+```{r}
+coin_flip6 = function() {
+  heads_count = 0
+  for (j in 1:6) {
+    if (runif(1) < 0.5) {
+      heads_count = heads_count + 1
+    }
+  }
+  return(heads_count)
+}
+
+flip = c()
+for (i in 1:1000) {
+  flip = c(flip, coin_flip6())
+}
+
+hist(flip, breaks = c(-0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5))
+```
+
+2\. Consider the code below. What are the two possible outputs of the code, and what percentage of the time do you think that you will get each of the outputs. Note that the statement `a = x > y` assigns `a` to be `TRUE` if `x` is greater than `y` and FALSE otherwise. (Hint: You might try running the code many times to determine this percentage.)
+
+```{r}
+x = runif(1)
+y = runif(1)
+a = x > y 
+x = runif(1)
+y = runif(1)
+b = x > y
+print(a & b)
+```
+
+
+3\. Consider the code below. What are the two possible outputs of the code, and what percentage of the time do you think that you will get each of the outputs? Remember that `&` and `|` mean "and" and "or" and that R performs operations in parentheses first. (Hint: You might try running the code many times to determine this percentage.)
+
+```{r}
+a = runif(1)
+b = runif(1)
+x = a > b
+a = runif(1)
+y = a < 0.1
+a = runif(1)
+z = a > 0.1
+print((x & y) | z)  
+```
+
+```{r}
+n = 1000
+count_true = 0
+for (i in 1:n) {
+  x = runif(1)
+  y = runif(1)
+  a = x > y
+  x = runif(1)
+  y = runif(1)
+  b = x > y
+  if (a & b) {
+    count_true = count_true + 1
+  }
+}
+
+print(count_true / n * 100)
+print((n - count_true) / n * 100)
+```
+
+4\. Write a function called mean_n_unif that randomly selects n random numbers between 0 and 1 and calculates their mean. The input to this function should the number n of numbers to be selected. 
+
+```{r}
+#Finds the mean of n random numbers between 0 and 1
+mean_n_unif = function(n) {
+  numbers = runif(n)
+  return(mean(numbers))
+}
+```
+
+5\. Run the function in question 4\. 1,000 times with n=1, n=10, and n=1,000, store the values from each run, and create a histogram for the values you get for each n. What do you notice about the histograms?
+
+```{r}
+means_1 = c()
+means_10 = c()
+means_1000 = c()
+for (i in 1:1000) {
+  means_1 = c(means_1, mean_n_unif(1))
+  means_10 = c(means_10, mean_n_unif(10))
+  means_1000 = c(means_1000, mean_n_unif(1000))
+}
+
+hist(means_1, xlim = c(0, 1), main = "n = 1")
+hist(means_10, xlim = c(0, 1), main = "n = 10")
+hist(means_1000, xlim = c(0, 1), main = "n = 1000")
+```
+
