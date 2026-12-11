@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Stats 280 Final Readiness Check</title><style>
+@page{size:Letter;margin:0.6in 0.65in}
+body{font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.38;color:#111}
+h1{font-size:20pt;margin:0 0 2px} .sub{margin:0 0 12px;color:#555;font-style:italic}
+h2{font-size:14pt;border-bottom:1.5px solid #111;padding-bottom:2px;margin:18px 0 8px}
+.box{border:1px solid #888;background:#f6f6f2;padding:8px 12px;font-size:10.2pt}
+.q{break-inside:avoid;margin:10px 0 14px}
+.q p{margin:0 0 3px}
+.tag{float:right;font-family:Helvetica,Arial,sans-serif;font-size:7.8pt;color:#555;border:1px solid #bbb;border-radius:3px;padding:1px 5px;margin-left:8px}
+ol{margin:2px 0 0;padding-left:26px} li{margin:2px 0}
+table.data{border-collapse:collapse;margin:4px 0 4px 26px;font-size:10.5pt}
+table.data td,table.data th{border:1px solid #999;padding:2px 9px;text-align:center}
+.end{margin-top:16px;font-style:italic}
+.pb{break-before:page}
+table.tab{border-collapse:collapse;font-size:9pt;margin:4px 0 12px}
+table.tab td,table.tab th{border:1px solid #bbb;padding:1px 7px;text-align:right}
+table.tab th{background:#eee}
+table.chi td,table.chi th{padding:2px 12px}
+</style></head><body><h1>Stats 280 — Final Readiness Check</h1>
+<p class="sub">60 minutes · closed book · calculator · tables on the last page</p>
+
+<div class="box">
+<b>Rules.</b> Set a 60-minute timer. Work in order. If you're stuck for more than 2 minutes, write <b>“?”</b> and move on — a blank is useful data, a guess dressed as an answer isn't.<br>
+<b>Mark every part</b> with a confidence tag: <b>✓</b> sure · <b>~</b> shaky · <b>✗</b> guessed/blank. This matters as much as the answer.<br>
+Show the setup (box model, EV, SE, z) — I'm grading method, not just numbers. R answers: one-line commands are fine.
+</div>
+
+<h2>Part A — Before Midterm 2 (≈ 20 min)</h2>
+
+<div class="q"><span class="tag">L1–2 · design</span>
+<p><b>A1.</b> A study finds that adults who take a daily multivitamin have lower rates of heart disease than those who don't.</p>
+<ol type="a">
+<li>Observational study or experiment?</li>
+<li>Name a plausible confounder and explain how it could create this association on its own.</li>
+<li>Describe a study design that would settle the question. Name two features that protect against bias.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L3–4 · normal curve, Chebyshev</span>
+<p><b>A2.</b> Final scores in a large course follow the normal curve with average 68 and SD 12.</p>
+<ol type="a">
+<li>Estimate the 85th percentile.</li>
+<li>About what percent scored between 56 and 92?</li>
+<li>Now drop the normal assumption. What is the largest possible percent of scores outside 44 to 92?</li>
+</ol></div>
+
+<div class="q"><span class="tag">L5–7 · correlation, regression</span>
+<p><b>A3.</b> For 500 students: high-school GPA averages 3.4, SD 0.4. College GPA averages 3.0, SD 0.5. r = 0.6. The scatter diagram is football-shaped.</p>
+<ol type="a">
+<li>Predict college GPA for a student with HS GPA 3.9.</li>
+<li>Write the regression equation for predicting college GPA from HS GPA.</li>
+<li>Of the students with HS GPA 3.9, roughly what percent have college GPA above 3.6?</li>
+<li>A student is at the 90th percentile of college GPA. Predict their percentile rank in HS GPA.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L8–9 · probability, Bayes</span>
+<p><b>A4.</b> 1% of a population has a condition. A test is positive for 95% of people who have it and for 8% of people who don't.</p>
+<ol type="a">
+<li>What is the chance a randomly chosen person tests positive?</li>
+<li>Given a positive test, what is the chance the person has the condition?</li>
+<li>The person takes a second, independent test and is positive again. Now what is the chance?</li>
+</ol></div>
+
+<div class="q"><span class="tag">L10–11 · binomial, hypergeometric, R</span>
+<p><b>A5.</b></p>
+<ol type="a">
+<li>A player makes 70% of free throws, independently. In 10 shots, find the chance of exactly 8 makes. (Show the formula.)</li>
+<li>Give an R command for the chance of <i>at least</i> 8 makes.</li>
+<li>A box has 7 red and 5 blue tickets. Draw 4 without replacement. Find the chance of exactly 2 red, and give the R command.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L12–15 · random variables, box models · <b>L16 CLT</b></span>
+<p><b>A6.</b> A box holds ten tickets: <b>0 0 0 0 0 2 2 2 5 5</b>.</p>
+<ol type="a">
+<li>Find the average and SD of the box.</li>
+<li>Write R code that simulates 10,000 sums of 100 draws (with replacement) and estimates the chance the sum is 200 or more.</li>
+<li>Use the normal approximation to estimate that chance.</li>
+<li>In one or two sentences: what does the Central Limit Theorem say, and why would the normal approximation be poor for the sum of only 3 draws from this box?</li>
+</ol></div>
+
+<h2>Part B — Since Midterm 2 (≈ 40 min)</h2>
+
+<div class="q"><span class="tag">L17–18 · sample surveys</span>
+<p><b>B1.</b> Short answers — one sentence each.</p>
+<ol type="a">
+<li>What is the key difference between a quota sample and a stratified sample?</li>
+<li>Same sample size: which is usually more precise, a simple random sample or a cluster sample? Why?</li>
+<li>A poll of 2,000 people is drawn at random from a list of registered car owners to estimate a citywide percentage. Would raising the sample to 20,000 fix the problem? Explain.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L18–19 · CI for a percentage</span>
+<p><b>B2.</b> A simple random sample of 1,600 adults is taken from a town of 80,000. Of them, 960 support a measure.</p>
+<ol type="a">
+<li>Estimate the percentage of all adults in town who support it, and attach a standard error.</li>
+<li>Give a 95% confidence interval.</li>
+<li>True or false, with a reason: “There is a 95% chance that the town's percentage lies in this interval.”</li>
+<li>How large a sample would cut the SE in half?</li>
+<li>Would the SE change much if the town had 800,000 adults instead? Why?</li>
+</ol></div>
+
+<div class="q"><span class="tag">L19 · Gauss model, CI for an average</span>
+<p><b>B3.</b> A lab weighs a reference standard 36 times. The average reading is 50.012 g; the SD of the readings is 0.030 g.</p>
+<ol type="a">
+<li>Give a 95% confidence interval for the exact weight.</li>
+<li>Later the scale turns out to read 0.010 g too heavy every time. Does your interval account for this? Explain.</li>
+<li>Is there about a 95% chance that the <i>next single reading</i> falls inside your interval? Explain.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L20–22 · one-sample z-test</span>
+<p><b>B4.</b> A genetic model says each offspring of a cross has a 25% chance of being white-flowered, independently. Of 400 offspring, 120 are white.</p>
+<ol type="a">
+<li>Set up the box model. State the null and alternative hypotheses.</li>
+<li>Compute the expected value and SE (under the null), the z-statistic, and the two-sided P-value.</li>
+<li>State your conclusion at the 5% level, in words about flowers.</li>
+<li>Suppose instead you had 9 lab measurements, the box looked roughly normal, and you wanted to test whether its average is 48. Why not a z-test, and what would you use?</li>
+</ol></div>
+
+<div class="q"><span class="tag">L21–22 · two-sample z, experiments, Bonferroni</span>
+<p><b>B5.</b></p>
+<ol type="a">
+<li>Independent simple random samples: in 2018, 54% of 1,200 people agreed with a statement; in 2024, 49% of 1,500 did. Compute the SE of the difference, z, and the two-sided P-value. Is the drop real?</li>
+<li>A randomized experiment puts 100 subjects in treatment and 100 in control. Treatment: average 12.1, SD 4. Control: average 10.6, SD 5. Compute z and the two-sided P-value.</li>
+<li>The two groups in (b) come from the same pool, so they aren't independent. Why is it still OK to use √(SE₁² + SE₂²)?</li>
+<li>The researchers in (b) actually tested 5 different outcomes. What is the Bonferroni threshold, and is the result in (b) still significant?</li>
+</ol></div>
+
+<div class="q"><span class="tag">L23–24 · χ² goodness of fit</span>
+<p><b>B6.</b> A die is rolled 120 times.</p>
+<table class="data"><tr><th>Face</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>Count</th><td>15</td><td>28</td><td>19</td><td>12</td><td>24</td><td>22</td></tr></table>
+<ol type="a">
+<li>State the null hypothesis. Compute the χ² statistic and degrees of freedom.</li>
+<li>Bound the P-value using the table, and give the R command for its exact value.</li>
+<li>Conclusion?</li>
+<li>When would you look at the <i>left</i> tail of a χ² distribution instead? (one sentence)</li>
+</ol></div>
+
+<div class="q"><span class="tag">L23–24 · χ² test of independence</span>
+<p><b>B7.</b> 200 students (simple random sample) are cross-classified by year and preferred study mode.</p>
+<table class="data"><tr><th></th><th>Alone</th><th>Group</th><th>Mixed</th><th>Total</th></tr>
+<tr><th>Underclass</th><td>40</td><td>30</td><td>30</td><td>100</td></tr>
+<tr><th>Upperclass</th><td>50</td><td>20</td><td>30</td><td>100</td></tr></table>
+<ol type="a">
+<li>State the null. Find the expected count for Underclass–Alone.</li>
+<li>Compute χ² and the degrees of freedom.</li>
+<li>Give an R command for the P-value, and state the conclusion.</li>
+</ol></div>
+
+<div class="q"><span class="tag">L20–22 · Ch 26 &amp; 29 · interpreting tests</span>
+<p><b>B8.</b> True or false. One-line reason each.</p>
+<ol type="a">
+<li>The P-value is the probability that the null hypothesis is true.</li>
+<li>A P-value of 0.30 proves the null hypothesis.</li>
+<li>A highly significant result means the effect is large and important.</li>
+<li>With a big enough sample, a tiny, unimportant difference can be highly significant.</li>
+<li>If 40 independent tests are run at the 5% level and every null is true, you'd expect about 2 “significant” results.</li>
+<li>A test of significance checks whether the study design was sound.</li>
+<li>A z-test on data covering the <i>entire</i> population (not a sample) is not meaningful.</li>
+<li>A 95% CI for a difference is (0.4, 3.1). A two-sided test of “no difference” at the 5% level would reject.</li>
+</ol></div>
+
+<p class="end">Stop the timer. Note how many minutes you used and which questions felt slowest. Send me your answers with ✓ / ~ / ✗ tags.</p>
+<div class='pb'></div><h2>Tables</h2>
+<p><b>Normal table.</b> Area (%) under the standard normal curve <i>between −z and z</i> (same format as the textbook).</p><table class='tab'><tr><th>z</th><th>Area %</th><th>z</th><th>Area %</th><th>z</th><th>Area %</th><th>z</th><th>Area %</th></tr><tr><td>0.00</td><td>0.00</td><td>0.90</td><td>63.19</td><td>1.80</td><td>92.81</td><td>2.70</td><td>99.31</td></tr><tr><td>0.05</td><td>3.99</td><td>0.95</td><td>65.79</td><td>1.85</td><td>93.57</td><td>2.75</td><td>99.40</td></tr><tr><td>0.10</td><td>7.97</td><td>1.00</td><td>68.27</td><td>1.90</td><td>94.26</td><td>2.80</td><td>99.49</td></tr><tr><td>0.15</td><td>11.92</td><td>1.05</td><td>70.63</td><td>1.95</td><td>94.88</td><td>2.85</td><td>99.56</td></tr><tr><td>0.20</td><td>15.85</td><td>1.10</td><td>72.87</td><td>2.00</td><td>95.45</td><td>2.90</td><td>99.63</td></tr><tr><td>0.25</td><td>19.74</td><td>1.15</td><td>74.99</td><td>2.05</td><td>95.96</td><td>2.95</td><td>99.68</td></tr><tr><td>0.30</td><td>23.58</td><td>1.20</td><td>76.99</td><td>2.10</td><td>96.43</td><td>3.00</td><td>99.73</td></tr><tr><td>0.35</td><td>27.37</td><td>1.25</td><td>78.87</td><td>2.15</td><td>96.84</td><td>3.05</td><td>99.77</td></tr><tr><td>0.40</td><td>31.08</td><td>1.30</td><td>80.64</td><td>2.20</td><td>97.22</td><td>3.10</td><td>99.81</td></tr><tr><td>0.45</td><td>34.73</td><td>1.35</td><td>82.30</td><td>2.25</td><td>97.56</td><td>3.15</td><td>99.84</td></tr><tr><td>0.50</td><td>38.29</td><td>1.40</td><td>83.85</td><td>2.30</td><td>97.86</td><td>3.20</td><td>99.86</td></tr><tr><td>0.55</td><td>41.77</td><td>1.45</td><td>85.29</td><td>2.35</td><td>98.12</td><td>3.25</td><td>99.88</td></tr><tr><td>0.60</td><td>45.15</td><td>1.50</td><td>86.64</td><td>2.40</td><td>98.36</td><td>3.30</td><td>99.90</td></tr><tr><td>0.65</td><td>48.43</td><td>1.55</td><td>87.89</td><td>2.45</td><td>98.57</td><td>3.35</td><td>99.92</td></tr><tr><td>0.70</td><td>51.61</td><td>1.60</td><td>89.04</td><td>2.50</td><td>98.76</td><td>3.40</td><td>99.93</td></tr><tr><td>0.75</td><td>54.67</td><td>1.65</td><td>90.11</td><td>2.55</td><td>98.92</td><td>3.45</td><td>99.94</td></tr><tr><td>0.80</td><td>57.63</td><td>1.70</td><td>91.09</td><td>2.60</td><td>99.07</td><td>3.50</td><td>99.95</td></tr><tr><td>0.85</td><td>60.47</td><td>1.75</td><td>91.99</td><td>2.65</td><td>99.20</td><td></td><td></td></tr></table>
+<p><b>χ² table.</b> Value of χ² with right-tail area P.</p><table class='tab chi'><tr><th>df</th><th>P = 10%</th><th>P = 5%</th><th>P = 1%</th></tr><tr><td>1</td><td>2.71</td><td>3.84</td><td>6.63</td></tr><tr><td>2</td><td>4.61</td><td>5.99</td><td>9.21</td></tr><tr><td>3</td><td>6.25</td><td>7.81</td><td>11.34</td></tr><tr><td>4</td><td>7.78</td><td>9.49</td><td>13.28</td></tr><tr><td>5</td><td>9.24</td><td>11.07</td><td>15.09</td></tr><tr><td>6</td><td>10.64</td><td>12.59</td><td>16.81</td></tr></table></body></html>
