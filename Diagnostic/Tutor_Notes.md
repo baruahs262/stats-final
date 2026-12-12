@@ -2,7 +2,7 @@
 
 ## Logistics
 - Final: **Mon Dec 14, 4–6 pm**, closed book, calculator only. 2 hours. Cumulative, weighted toward lecture files 16–24 (CLT → χ²).
-- Study budget: **13 hrs total**. 2 used on the diagnostic (Sat Dec 12). Lock-in started right after.
+- Study budget: **13 hrs total**. Sat Dec 12: 4 hrs (diagnostic + lock-in items 1–7). Sun Dec 13 target: 3.5 hrs. Leaves about 5.5 hrs for Mon before the 4 pm final.
 - Plan: lock-in (1.5 hr) → Final_W25 timed (2) → grade/fix (1) → Final_W26 timed (2) → grade/fix (1) → targeted sets (2) → Mon formula run-through (0.5) → buffer (1).
 - **Do not open or spoil** `Practice Exams/Final_W25*` or `Final_W26*` until the student takes them. M1/M2 practice exams are fair game.
 - Lecture file numbers ≠ syllabus lecture numbers. Map by file: regression 07–09, Bayes 10–11 (odds form in 11), binomial/hyper 12, RVs 13–14, box models 15, CLT 16, surveys 17–18, CIs 18–19, Gauss 19, tests 20–22, χ² 23–24.
@@ -43,3 +43,6 @@
 
 ## Session log
 - Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–7 done. Student said they'd work ~11 more min, then report the time used. Next: the item 8/9 round, then Final_W25 timed.
+- Sun Dec 13: plan = item 8/9 warm-up (~15 min, already posted, unanswered) → Final_W25 timed, 2 hrs, no lookups (write "?") → I grade → ~1 hr reviewing corrections and redoing misses.
+- Mon plan: Final_W26 timed 2 hrs (start by ~9:30) → fix 1 hr → targeted set 1.5 hrs → formula run-through 0.5 hr. Stop by ~2:30.
+- Final_W25 format (I read it for logistics only): 10 pages, 7 questions, 250 pts, normal + χ² tables included, α = 0.05 default, "R command ≠ justification," answers to 2 decimals. Solutions in `Practice Exams/Final_W25_solutions.pdf`. Grade against those.
