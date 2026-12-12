@@ -80,3 +80,9 @@
 - Gave a Bayes odds mini-set for the last ~25 min of Sun (B1 phishing 2%/90%/5% → 26.9%; B2 two flags → 86.9%; B3 tree check).
 - R card: 3 clean passes of the 7 corrected lines (Sun).
 - Bayes odds set: **put posteriors into the LR**, P(phish|flag)/P(phish|not flag), instead of P(flag|phish)/P(flag|legit) = 0.9/0.05 = 18. Got 40% and 98.9% (wrong) while the tree gave the right 26.9%, and didn't notice the conflict. Correct: 26.9%, then 86.9%. Gave a one-line retry (third filter, 80%/10%, LR 8 → 98.1%). **Still not locked → include in Mon targeted set.**
+- Bayes retry ✅ (6.61 × 8 = 52.9 → 98.1%). LR concept now correct on a fresh item.
+- Sun final 10 min rapid-fire key:
+  - (1) 230/400: CI 57.5 ± 4.9 → 52.6–62.4% (SE .0247)
+  - (2) H₀ p = .5: SE .025, z 3.0, P .27% → reject
+  - (3) A n=120 SD15 avg72 / B n=80 SD12 avg68: SE_diff 1.92, z 2.09, P ≈ 3.7% → reject
+  - (4) null in the SE for tests, data in the SE for CIs
