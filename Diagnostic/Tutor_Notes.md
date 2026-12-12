@@ -91,7 +91,7 @@
   - (2) H₀/H₁ ✅, conclusion ✅. But **used the data SE (0.0247) instead of the null SE (0.025)** for a 0-1 box test. Minor here.
   - (3) **Wrote the difference as 40 (it's 4)**, a careless slip. SE_diff 1.92 ✅ with n's paired correctly. But **again answered "test" with the CI shortcut**: no H₀/H₁, no z/P. Correct: z = 2.09, P ≈ 3.7%, reject.
   - (4) ❌ thought the null-vs-data SE choice depends on n being large. Correct rule: **test → SE from the null (for 0-1 boxes the null p fixes the SD); CI → SE from the data. For averages, the null gives no SD, so both use the sample SD.**
-- **END OF SUNDAY: 7.5 hrs used, 5.5 left.**
+- **END OF SUNDAY: 7.5 hrs used (3.6 today), 5.5 left.** Letter to the head coach written: `Diagnostic/Coach_Letters.md`. Write a new letter at the end of each work day. Requests made: no extra hours tonight; protect Mon 9:30–2:30; possible +30 min Mon (decide by midday after W26).
 - **MONDAY START:**
   - (a) Re-test the full R card cold (5 min).
   - (b) Final_W26 timed, 2 hrs, start ~9:30. Review one question at a time (right / wrong / ideal).
