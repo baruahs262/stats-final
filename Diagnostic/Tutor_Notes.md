@@ -38,8 +38,8 @@
 
 | 6 | P-value traps | ✅ locked (missed volunteer bias and significant≠important at first; fixed on micro-check) |
 | 7 | Regression | ✅ locked (6/6; dropped the sign on z for the 16th percentile but got the right answer) |
-| 8 | R arguments | in progress (combined with 9 + Bayes odds) |
-| 9 | Binomial formula, Chebyshev, Markov | todo |
+| 8 | R arguments | ⚠️ NOT locked. `sample(n, box)` reversed AGAIN (2nd time). Put `> 4.5` inside the inner mean. Blank on `pchisq`/`qnorm`. Wrote formulas instead of R for binomial. Student says they need to drill by writing it out → R card given; re-test Monday |
+| 9 | Binomial formula, Chebyshev, Markov | 🟡 Binomial/hyper formulas ✅, complement logic ✅. Halved the Chebyshev bound (invalid, no symmetry). Bayes: used 0.05 for P(no condition) instead of 0.99, and **squared the posterior again** (2nd time) → Monday targeted set MUST include Bayes in odds form |
 
 ## Session log
 - Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–7 done. Student said they'd work ~11 more min, then report the time used. Next: the item 8/9 round, then Final_W25 timed.
