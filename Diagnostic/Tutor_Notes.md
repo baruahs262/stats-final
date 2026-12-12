@@ -54,3 +54,5 @@
   - R: 0-based indexing, `function` syntax, `qnorm(0.99)` for 99% (should be 0.995). `sample()` order correct this time.
   - Strengths: Q2 probability perfect, GOF perfect, table reading fixed, sign kept.
   - Remaining Sun time (~1h45): closed-book redo of Q6, Q7a, Q4a → fresh drill set (two-sample % from tables, χ² independence with unequal rows, CI vs test) → write the R card from memory.
+- **TONIGHT TODO (student asked me to remember):** student writes the R card from memory, now with additions: `name = function() { }`, `if (cond) { } else { }`, `return(x)`, `x[1]` = first element (1-based), `%%` = remainder. Also the 99% z: `qnorm(0.995)`. Test the R card Monday morning.
+- W25 one-by-one review in progress (Q1, Q2 done). Then: closed-book redo of Q6, Q7a, Q4a → fresh drill set on the 4 leaks.
