@@ -2,7 +2,7 @@
 
 ## Logistics
 - Final: **Mon Dec 14, 4–6 pm**, closed book, calculator only. 2 hours. Cumulative, weighted toward lecture files 16–24 (CLT → χ²).
-- Study budget: **13 hrs total**. Sat Dec 12: 4 hrs (diagnostic + lock-in items 1–7). Sun Dec 13 target: 3.5 hrs. Leaves about 5.5 hrs for Mon before the 4 pm final.
+- Study budget: **13 hrs total**. Fri Dec 11: 4 hrs (diagnostic + lock-in items 1–7). Sat Dec 12: 3.6 hrs. **Sun Dec 13: OFF** (10 min on the watch list only). Mon: 5.5 hrs, 9:30–2:30 protected, +30 min approved if needed. Leaves about 5.5 hrs for Mon before the 4 pm final.
 - Plan: lock-in (1.5 hr) → Final_W25 timed (2) → grade/fix (1) → Final_W26 timed (2) → grade/fix (1) → targeted sets (2) → Mon formula run-through (0.5) → buffer (1).
 - **Do not open or spoil** `Practice Exams/Final_W25*` or `Final_W26*` until the student takes them. M1/M2 practice exams are fair game.
 - Lecture file numbers ≠ syllabus lecture numbers. Map by file: regression 07–09, Bayes 10–11 (odds form in 11), binomial/hyper 12, RVs 13–14, box models 15, CLT 16, surveys 17–18, CIs 18–19, Gauss 19, tests 20–22, χ² 23–24.
@@ -42,8 +42,8 @@
 | 9 | Binomial formula, Chebyshev, Markov | 🟡 Binomial/hyper formulas ✅, complement logic ✅. Halved the Chebyshev bound (invalid, no symmetry). Bayes: used 0.05 for P(no condition) instead of 0.99, and **squared the posterior again** (2nd time) → Monday targeted set MUST include Bayes in odds form |
 
 ## Session log
-- Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–7 done. Student said they'd work ~11 more min, then report the time used. Next: the item 8/9 round, then Final_W25 timed.
-- Sun Dec 13: plan = item 8/9 warm-up (~15 min, already posted, unanswered) → Final_W25 timed, 2 hrs, no lookups (write "?") → I grade → ~1 hr reviewing corrections and redoing misses.
+- Fri Dec 11: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–7 done. Student said they'd work ~11 more min, then report the time used. Next: the item 8/9 round, then Final_W25 timed.
+- Sat Dec 12: plan = item 8/9 warm-up (~15 min, already posted, unanswered) → Final_W25 timed, 2 hrs, no lookups (write "?") → I grade → ~1 hr reviewing corrections and redoing misses.
 - Mon plan: Final_W26 timed 2 hrs (start by ~9:30) → fix 1 hr → targeted set 1.5 hrs → formula run-through 0.5 hr. Stop by ~2:30.
 - Final_W25 format (I read it for logistics only): 10 pages, 7 questions, 250 pts, normal + χ² tables included, α = 0.05 default, "R command ≠ justification," answers to 2 decimals. Solutions in `Practice Exams/Final_W25_solutions.pdf`. Grade against those.
 - **W25 done** (1h20). Score ≈ 169/250. Details in `Diagnostic/W25_Grade.md`. New/confirmed patterns:
@@ -53,12 +53,12 @@
   - **CI centered at the null value** instead of the observed value (Q4a).
   - R: 0-based indexing, `function` syntax, `qnorm(0.99)` for 99% (should be 0.995). `sample()` order correct this time.
   - Strengths: Q2 probability perfect, GOF perfect, table reading fixed, sign kept.
-  - Remaining Sun time (~1h45): closed-book redo of Q6, Q7a, Q4a → fresh drill set (two-sample % from tables, χ² independence with unequal rows, CI vs test) → write the R card from memory.
+  - Remaining Sat time (~1h45): closed-book redo of Q6, Q7a, Q4a → fresh drill set (two-sample % from tables, χ² independence with unequal rows, CI vs test) → write the R card from memory.
 - **TONIGHT TODO (student asked me to remember):** student writes the R card from memory, now with additions: `name = function() { }`, `if (cond) { } else { }`, `return(x)`, `x[1]` = first element (1-based), `%%` = remainder. Also the 99% z: `qnorm(0.995)`. Test the R card Monday morning.
 - W25 one-by-one review in progress (Q1, Q2 done). Then: closed-book redo of Q6, Q7a, Q4a → fresh drill set on the 4 leaks.
 - W25 review done, one by one. Drill 1 (redo set with new numbers: two-sample % from a table, χ² independence with unequal rows + row-sum check, CI vs test) was given. Key: /tmp/claude-0/s/609877332220/scratchpad/drill1_key.md (scratchpad; recompute if it's lost).
-- Sun check-in: 2.5 hrs done today → 6.5 used total, 6.5 left. Student is doing 1 more hr today (drill 1 + grading + R card), leaving 5.5 hrs for Mon. Mon plan unchanged: W26 timed (start ~9:30) → review one by one (student prefers per-question right/wrong/ideal) → targeted set → formula run-through. Stop by ~2:30.
-- **Drill 1 graded** (Sun):
+- Sat check-in: 2.5 hrs done today → 6.5 used total, 6.5 left. Student is doing 1 more hr today (drill 1 + grading + R card), leaving 5.5 hrs for Mon. Mon plan unchanged: W26 timed (start ~9:30) → review one by one (student prefers per-question right/wrong/ideal) → targeted set → formula run-through. Stop by ~2:30.
+- **Drill 1 graded** (Sat):
   - 1a ✅ perfect (two-sample %, H₀/H₁ written, z = 3, P = 0.00135).
   - 1b method ✅ but **used n = 180 for Program A (should be 240)**. That's the 2nd n-pairing slip (also W25 Q5). Wrote H₀ as "no significant difference" (hypotheses are about the population p's: p_A = p_B).
   - 2 ✅ perfect χ² independence (all 9 E's right, 13.22, df 4, reject). **χ² independence now fixed.**
@@ -66,8 +66,8 @@
   - **H₀/H₁ now written on every test → fixed.**
   - Priority for Mon: CI vs test centering (watch W26 closely), n-pairing.
 - Micro-check (CI vs test, 900 people at 54%): **CI centered on the data ✅ (bug fixed)**. New issue: **rounded the SE 0.0166 → 0.02**, which widened the CI to include 0.5 and flipped the conclusion. Also answered "test" with the CI shortcut instead of z/P. Rule given: keep SEs to 3 sig figs; round only final answers. Told: 2 vs 1.96 both accepted; use 1.96 when borderline.
-- Last task Sun: R card from memory (photo). Then done for the day.
-- R card from memory (Sun): ~9.5/14. Wrong:
+- Last task Sat: R card from memory (photo). Then done for the day.
+- R card from memory (Sat): ~9.5/14. Wrong:
   - #4 wrote `dbinom` for hypergeometric (should be `dhyper(x, this, other, draws)`)
   - #6 missing 99% (`qnorm(0.995)`)
   - #7 `pchisq` without `1 -`
@@ -77,21 +77,21 @@
   - #14 `%` vs `%%`
   - Correct: dbinom/pbinom/at-least, pnorm, 95% qnorm, matrix chisq.test, replicate/mean/sd, function syntax, x[1].
   - **Re-test on Mon morning.**
-- Gave a Bayes odds mini-set for the last ~25 min of Sun (B1 phishing 2%/90%/5% → 26.9%; B2 two flags → 86.9%; B3 tree check).
-- R card: 3 clean passes of the 7 corrected lines (Sun).
+- Gave a Bayes odds mini-set for the last ~25 min of Sat (B1 phishing 2%/90%/5% → 26.9%; B2 two flags → 86.9%; B3 tree check).
+- R card: 3 clean passes of the 7 corrected lines (Sat).
 - Bayes odds set: **put posteriors into the LR**, P(phish|flag)/P(phish|not flag), instead of P(flag|phish)/P(flag|legit) = 0.9/0.05 = 18. Got 40% and 98.9% (wrong) while the tree gave the right 26.9%, and didn't notice the conflict. Correct: 26.9%, then 86.9%. Gave a one-line retry (third filter, 80%/10%, LR 8 → 98.1%). **Still not locked → include in Mon targeted set.**
 - Bayes retry ✅ (6.61 × 8 = 52.9 → 98.1%). LR concept now correct on a fresh item.
-- Sun final 10 min rapid-fire key:
+- Sat final 10 min rapid-fire key:
   - (1) 230/400: CI 57.5 ± 4.9 → 52.6–62.4% (SE .0247)
   - (2) H₀ p = .5: SE .025, z 3.0, P .27% → reject
   - (3) A n=120 SD15 avg72 / B n=80 SD12 avg68: SE_diff 1.92, z 2.09, P ≈ 3.7% → reject
   - (4) null in the SE for tests, data in the SE for CIs
-- Rapid-fire graded (end of Sun):
+- Rapid-fire graded (end of Sat):
   - (1) ✅ CI centered on the data, SE 0.0247 kept to 3 sig figs.
   - (2) H₀/H₁ ✅, conclusion ✅. But **used the data SE (0.0247) instead of the null SE (0.025)** for a 0-1 box test. Minor here.
   - (3) **Wrote the difference as 40 (it's 4)**, a careless slip. SE_diff 1.92 ✅ with n's paired correctly. But **again answered "test" with the CI shortcut**: no H₀/H₁, no z/P. Correct: z = 2.09, P ≈ 3.7%, reject.
   - (4) ❌ thought the null-vs-data SE choice depends on n being large. Correct rule: **test → SE from the null (for 0-1 boxes the null p fixes the SD); CI → SE from the data. For averages, the null gives no SD, so both use the sample SD.**
-- **END OF SUNDAY: 7.5 hrs used (3.6 today), 5.5 left.** Letter to the head coach written: `Diagnostic/Coach_Letters.md`. Write a new letter at the end of each work day. Requests made: no extra hours tonight; protect Mon 9:30–2:30; possible +30 min Mon (decide by midday after W26).
+- **END OF SATURDAY: 7.5 hrs used (3.6 today), 5.5 left.** Letter to the head coach written: `Diagnostic/Coach_Letters.md`. Write a new letter at the end of each work day. Requests made: no extra hours tonight; protect Mon 9:30–2:30; possible +30 min Mon (decide by midday after W26).
 - **MONDAY START:**
   - (a) Re-test the full R card cold (5 min).
   - (b) Final_W26 timed, 2 hrs, start ~9:30. Review one question at a time (right / wrong / ideal).
@@ -103,3 +103,13 @@
     - SE rounding
     - plus whatever W26 exposes
   - (d) Formula run-through. Stop by ~2:30.
+- **DATE CORRECTION (from the student):** Day 1 = Fri Dec 11, Day 2 = Sat Dec 12. The final is Mon Dec 14. Earlier entries labeled Sat/Sun were relabeled Fri/Sat.
+- **Head coach reply (Sat Dec 12):** Monday plan approved, 9:30–2:30 protected, +30 min if needed. **Sunday off stats** except 10 min on the watch list. Nothing Saturday night.
+- **Sunday watch list (10 min):**
+  1. "Test" = H₀/H₁ + z + P, never the CI shortcut alone.
+  2. Test SE from the null (0-1 box); CI SE from the data; CI centered on the data.
+  3. SE of % = √(p(1−p)/n). Each SD goes with its own n.
+  4. χ² E = row × col / N; check the row sums. P-value = `1 - pchisq`.
+  5. Keep SEs to 3 sig figs. Reread the numbers before computing.
+  6. Bayes: LR = P(evidence | H) / P(evidence | not H); multiply the odds.
+- Because of the day off: on Monday, re-test the R card cold first, and expect some decay.

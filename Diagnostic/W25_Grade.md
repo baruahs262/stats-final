@@ -1,4 +1,4 @@
-# Final_W25 — graded (Sun Dec 13). Time: 1 hr 20 min of 2 hrs.
+# Final_W25 — graded (Sat Dec 12). Time: 1 hr 20 min of 2 hrs.
 
 **Score ≈ 169 / 250 (68%)**: Claude's grading against the official solutions, strict about required steps.
 

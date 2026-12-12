@@ -87,9 +87,13 @@ P = (0.107 × 0.95) / (0.107 × 0.95 + 0.893 × 0.08) ≈ **59%**. Odds form (le
 
 ## Plan (final: Mon Dec 14, 4–6 pm) — REVISED, 13 hrs total
 
-**Used:** Sat 4 hrs (diagnostic + lock-in items 1–7).
+**Used:** Fri Dec 11: 4 hrs (diagnostic + lock-in items 1–7). Sat Dec 12: 3.6 hrs.
 
-**Sun (3.5 hrs)**
+**Sat (3.6 hrs) — DONE.** W25 ≈ 169/250. See `W25_Grade.md`.
+
+**Sun: OFF stats.** 10 min on the watch list (bottom of `Tutor_Notes.md`) only.
+
+*Saturday as planned:*
 | Block | Time |
 |---|---|
 | Warm-up: items 8/9 (R args, binomial/hyper, Chebyshev/Markov, Bayes odds) | 15 min |
@@ -97,7 +101,7 @@ P = (0.107 × 0.95) / (0.107 × 0.95 + 0.893 × 0.08) ≈ **59%**. Odds form (le
 | Claude grades against the official solutions | — |
 | Review corrections, redo misses closed-book | ~1 hr |
 
-**Mon (5.5 hrs, done by ~2:30)**
+**Mon (5.5 hrs, 9:30–2:30 protected, +30 min to 3:00 approved if needed)**
 | Block | Time |
 |---|---|
 | **Final_W26**, timed, start by ~9:30 | 2 hrs |
