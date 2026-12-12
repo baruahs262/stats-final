@@ -25,7 +25,7 @@
 8. **R arguments:** `pbinom(k,…)` is P(X ≤ k), so "at least 8" is `1 - pbinom(7,…)`. `dhyper(x, #this color, #OTHER color, #draws)`. `sample(box, n, replace=TRUE)` (had it reversed). **Not yet re-drilled** (item 8).
 9. **Regression:** gave a negative slope even though r > 0. Blank on rms error, prediction within a strip, and regressing the other direction. Thinks regression uses the SE (it uses SDs). **Not yet re-drilled** (item 7).
 10. **Bayes repeated test:** squared the posterior instead of updating again. Teach the odds form. Not yet re-drilled.
-11. **χ² independence:** used equal expected counts in every cell instead of row × col / N. Not yet re-drilled (item 5).
+11. **χ² independence:** used equal expected counts in every cell instead of row × col / N on the diagnostic. **Fixed** in item 5. New slip: reused one E for every denominator. Gives bounds as "P = 5%" instead of "1% < P < 5%". Doesn't know `chisq.test` / `pchisq`.
 
 ## Lock-in progress (items from the plan)
 | # | Item | Status |
@@ -34,8 +34,9 @@
 | 2 | CI + interpretation + bias | ✅ locked |
 | 3 | z-test recipe | ✅ locked (watch hypothesis wording and table rows) |
 | 4 | Two-sample, experiments, Bonferroni, paired | ✅ locked (4/4 on first try) |
-| 5 | χ² GOF + independence | in progress |
-| 6 | P-value traps | todo |
+| 5 | χ² GOF + independence | ✅ mostly locked (expected counts right; slip: used 52.5 in all denominators; doesn't know χ² R commands → item 8) |
+
+| 6 | P-value traps | in progress |
 | 7 | Regression | todo |
 | 8 | R arguments | todo |
 | 9 | Binomial formula, Chebyshev, Markov | todo |
