@@ -36,10 +36,10 @@
 | 4 | Two-sample, experiments, Bonferroni, paired | ✅ locked (4/4 on first try) |
 | 5 | χ² GOF + independence | ✅ mostly locked (expected counts right; slip: used 52.5 in all denominators; doesn't know χ² R commands → item 8) |
 
-| 6 | P-value traps | in progress |
-| 7 | Regression | todo |
-| 8 | R arguments | todo |
+| 6 | P-value traps | ✅ locked (missed volunteer bias and significant≠important at first; fixed on micro-check) |
+| 7 | Regression | ✅ locked (6/6; dropped the sign on z for the 16th percentile but got the right answer) |
+| 8 | R arguments | in progress (combined with 9 + Bayes odds) |
 | 9 | Binomial formula, Chebyshev, Markov | todo |
 
 ## Session log
-- Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–4 done.
+- Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–7 done. Student said they'd work ~11 more min, then report the time used. Next: the item 8/9 round, then Final_W25 timed.
