@@ -86,3 +86,20 @@
   - (2) H₀ p = .5: SE .025, z 3.0, P .27% → reject
   - (3) A n=120 SD15 avg72 / B n=80 SD12 avg68: SE_diff 1.92, z 2.09, P ≈ 3.7% → reject
   - (4) null in the SE for tests, data in the SE for CIs
+- Rapid-fire graded (end of Sun):
+  - (1) ✅ CI centered on the data, SE 0.0247 kept to 3 sig figs.
+  - (2) H₀/H₁ ✅, conclusion ✅. But **used the data SE (0.0247) instead of the null SE (0.025)** for a 0-1 box test. Minor here.
+  - (3) **Wrote the difference as 40 (it's 4)**, a careless slip. SE_diff 1.92 ✅ with n's paired correctly. But **again answered "test" with the CI shortcut**: no H₀/H₁, no z/P. Correct: z = 2.09, P ≈ 3.7%, reject.
+  - (4) ❌ thought the null-vs-data SE choice depends on n being large. Correct rule: **test → SE from the null (for 0-1 boxes the null p fixes the SD); CI → SE from the data. For averages, the null gives no SD, so both use the sample SD.**
+- **END OF SUNDAY: 7.5 hrs used, 5.5 left.**
+- **MONDAY START:**
+  - (a) Re-test the full R card cold (5 min).
+  - (b) Final_W26 timed, 2 hrs, start ~9:30. Review one question at a time (right / wrong / ideal).
+  - (c) Targeted set must include:
+    - "test" means H₀/H₁ + z + P, not the CI shortcut
+    - null vs data SE
+    - Bayes odds
+    - n pairing
+    - SE rounding
+    - plus whatever W26 exposes
+  - (d) Formula run-through. Stop by ~2:30.
