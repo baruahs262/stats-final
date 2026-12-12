@@ -1,0 +1,44 @@
+# Tutor Notes — running log (Claude keeps this updated)
+
+## Logistics
+- Final: **Mon Dec 14, 4–6 pm**, closed book, calculator only. 2 hours. Cumulative, weighted toward lecture files 16–24 (CLT → χ²).
+- Study budget: **13 hrs total**. 2 used on the diagnostic (Sat Dec 12). Lock-in started right after.
+- Plan: lock-in (1.5 hr) → Final_W25 timed (2) → grade/fix (1) → Final_W26 timed (2) → grade/fix (1) → targeted sets (2) → Mon formula run-through (0.5) → buffer (1).
+- **Do not open or spoil** `Practice Exams/Final_W25*` or `Final_W26*` until the student takes them. M1/M2 practice exams are fair game.
+- Lecture file numbers ≠ syllabus lecture numbers. Map by file: regression 07–09, Bayes 10–11 (odds form in 11), binomial/hyper 12, RVs 13–14, box models 15, CLT 16, surveys 17–18, CIs 18–19, Gauss 19, tests 20–22, χ² 23–24.
+- Course style: FPP textbook. Normal table gives the **middle area** (between −z and z). CI uses ±2 SE (1.96 is fine). The t-test uses SD⁺ = SD·√(n/(n−1)) with df n−1. Bonferroni appears in Review_questions 22/23.
+- Files: `Diagnostic/Final_Readiness_Check.pdf`, `Results_and_Plan.md`, `Answer_Key.md`.
+
+## Student profile
+- Wants short, direct feedback. Strong at writing reasoning out in words. Conceptual intuition is decent. Weak on formula recall. Looked up many formulas on the diagnostic (it took 2 hrs, not 1). **Speed and recall are the risk on a 2-hr exam.**
+- Responds well to: recipe → close it → 3–4 problems → correct → micro-check.
+- Says they're confident they can pull this off. Keep the pace high and don't over-explain.
+
+## Recurring error patterns (watch for these on practice exams)
+1. **SD vs SE.** Used the SD where the SE belongs (diagnostic B3, then lock-in item 1 #4). Also used SE-style thinking where the SD belongs (individual-measurement range). Rule given: *one reading → SD; a number computed from n draws → SE.* Status: fixed in the lock-in check (got the scale problem fully right).
+2. **Bias direction.** Shifted the wrong way twice (diagnostic B3b, rod #4). Rule: true = measured − bias. Status: fixed in the lock-in check.
+3. **Hypotheses stated about the sample** ("400 draws yield a sum of 200") instead of the box. Did this 3×. Status: **fixed** in item 4 #1 (stated about the boxes). Re-check on the practice exams.
+4. **Normal table misreads.** Read the z = 2.25 row (97.56) for z = 2.4 and z = 2.5. Stresses one-sided (÷2) vs two-sided correctly, but picks the wrong row. Watch this.
+5. **Drops the z sign** (did 10 − 9.94 instead of 9.94 − 10). Minor.
+6. **Conclusion wording:** says "the die is fair" or "accept the null." Use "consistent with H₀ / fail to reject."
+7. **P-value meaning** (diagnostic B8): thought significant = large/important, and that a big n doesn't affect significance. Didn't know what "test at the 5% level" means. **Not yet re-drilled** (lock-in item 6).
+8. **R arguments:** `pbinom(k,…)` is P(X ≤ k), so "at least 8" is `1 - pbinom(7,…)`. `dhyper(x, #this color, #OTHER color, #draws)`. `sample(box, n, replace=TRUE)` (had it reversed). **Not yet re-drilled** (item 8).
+9. **Regression:** gave a negative slope even though r > 0. Blank on rms error, prediction within a strip, and regressing the other direction. Thinks regression uses the SE (it uses SDs). **Not yet re-drilled** (item 7).
+10. **Bayes repeated test:** squared the posterior instead of updating again. Teach the odds form. Not yet re-drilled.
+11. **χ² independence:** used equal expected counts in every cell instead of row × col / N. Not yet re-drilled (item 5).
+
+## Lock-in progress (items from the plan)
+| # | Item | Status |
+|---|---|---|
+| 1 | SD vs SE formulas | ✅ locked |
+| 2 | CI + interpretation + bias | ✅ locked |
+| 3 | z-test recipe | ✅ locked (watch hypothesis wording and table rows) |
+| 4 | Two-sample, experiments, Bonferroni, paired | ✅ locked (4/4 on first try) |
+| 5 | χ² GOF + independence | in progress |
+| 6 | P-value traps | todo |
+| 7 | Regression | todo |
+| 8 | R arguments | todo |
+| 9 | Binomial formula, Chebyshev, Markov | todo |
+
+## Session log
+- Sat: diagnostic (2 hrs). Graded; results in `Results_and_Plan.md`. Lock-in items 1–4 done.
