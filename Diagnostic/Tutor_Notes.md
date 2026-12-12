@@ -65,3 +65,5 @@
   - 3a ❌ **CI centered at the null 0.5 AGAIN** (2nd time, after W25 Q4a), and wrote H₀/H₁ for a CI. Mental model: "CI = where the data should fall around the expected value" (that's the null's acceptance region). 3b used the acceptance-region logic (valid, but no z or P). 3c reasoning shallow.
   - **H₀/H₁ now written on every test → fixed.**
   - Priority for Mon: CI vs test centering (watch W26 closely), n-pairing.
+- Micro-check (CI vs test, 900 people at 54%): **CI centered on the data ✅ (bug fixed)**. New issue: **rounded the SE 0.0166 → 0.02**, which widened the CI to include 0.5 and flipped the conclusion. Also answered "test" with the CI shortcut instead of z/P. Rule given: keep SEs to 3 sig figs; round only final answers. Told: 2 vs 1.96 both accepted; use 1.96 when borderline.
+- Last task Sun: R card from memory (photo). Then done for the day.
