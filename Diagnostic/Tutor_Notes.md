@@ -56,3 +56,4 @@
   - Remaining Sun time (~1h45): closed-book redo of Q6, Q7a, Q4a → fresh drill set (two-sample % from tables, χ² independence with unequal rows, CI vs test) → write the R card from memory.
 - **TONIGHT TODO (student asked me to remember):** student writes the R card from memory, now with additions: `name = function() { }`, `if (cond) { } else { }`, `return(x)`, `x[1]` = first element (1-based), `%%` = remainder. Also the 99% z: `qnorm(0.995)`. Test the R card Monday morning.
 - W25 one-by-one review in progress (Q1, Q2 done). Then: closed-book redo of Q6, Q7a, Q4a → fresh drill set on the 4 leaks.
+- W25 review done, one by one. Drill 1 (redo set with new numbers: two-sample % from a table, χ² independence with unequal rows + row-sum check, CI vs test) was given. Key: /tmp/claude-0/s/609877332220/scratchpad/drill1_key.md (scratchpad; recompute if it's lost).
