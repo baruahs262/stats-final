@@ -46,3 +46,11 @@
 - Sun Dec 13: plan = item 8/9 warm-up (~15 min, already posted, unanswered) → Final_W25 timed, 2 hrs, no lookups (write "?") → I grade → ~1 hr reviewing corrections and redoing misses.
 - Mon plan: Final_W26 timed 2 hrs (start by ~9:30) → fix 1 hr → targeted set 1.5 hrs → formula run-through 0.5 hr. Stop by ~2:30.
 - Final_W25 format (I read it for logistics only): 10 pages, 7 questions, 250 pts, normal + χ² tables included, α = 0.05 default, "R command ≠ justification," answers to 2 decimals. Solutions in `Practice Exams/Final_W25_solutions.pdf`. Grade against those.
+- **W25 done** (1h20). Score ≈ 169/250. Details in `Diagnostic/W25_Grade.md`. New/confirmed patterns:
+  - **Never writes H₀/H₁ explicitly** (cost ~20 pts). Drill it: first line of every test.
+  - **Forgot /n in the SE of a %** under pressure (Q6 skipped), even though it was locked yesterday. Doesn't recognize two-sample % when the data comes as a counts table.
+  - **χ² independence expected counts still wrong** (used col total / 3, ignoring unequal row totals). 2nd χ²-independence miss. Needs more reps.
+  - **CI centered at the null value** instead of the observed value (Q4a).
+  - R: 0-based indexing, `function` syntax, `qnorm(0.99)` for 99% (should be 0.995). `sample()` order correct this time.
+  - Strengths: Q2 probability perfect, GOF perfect, table reading fixed, sign kept.
+  - Remaining Sun time (~1h45): closed-book redo of Q6, Q7a, Q4a → fresh drill set (two-sample % from tables, χ² independence with unequal rows, CI vs test) → write the R card from memory.
