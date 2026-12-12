@@ -85,15 +85,24 @@ P = (0.107 × 0.95) / (0.107 × 0.95 + 0.893 × 0.08) ≈ **59%**. Odds form (le
 - **(e)** **True.** "At the 5% level" means you reject when P < 0.05. If every null is true, each test has a 5% chance of a false alarm: 40 × 0.05 = 2.
 - **(h)** True, but "significant" doesn't mean "meaningful." Same lesson as (c).
 
-## Plan (final: Mon Dec 14, 4–6 pm)
+## Plan (final: Mon Dec 14, 4–6 pm) — REVISED, 13 hrs total
 
-| When | Block | Content |
-|---|---|---|
-| Sat, session 1 (~90 min) | **SE engine** | SD vs SE. EV and SE for sum, average, count, %. CIs for % and average. Gauss model and bias. Memorize the 6 core formulas |
-| Sat, session 2 (~90 min) | **Testing** | Hypotheses about the box. Significance level. One- vs two-sided P from the table. t-test. Two-sample z. Experiments. Bonferroni. Reading P-values (Ch 26/29). Review questions 20, 22, 23 #1 |
-| Sat, session 3 (~60 min) | **χ²** | Goodness of fit and independence: expected counts, df, `pchisq`, `chisq.test`, left tail |
-| Sat night | **Final_W25**, timed 2 hrs | Real conditions. Send it to me to grade |
-| Sun, session 4 (~75 min) | **Old-material repair** | Regression (lectures 07–09), binomial/hypergeometric + R arguments, Bayes odds form, `sample()`/`replicate()` |
-| Sun afternoon | Fix W25 mistakes | Targeted problems I'll write |
-| Sun evening | **Final_W26**, timed 2 hrs | Grade, then fix |
-| Mon morning | Formula-sheet drill + mixed set | Light. Stop by ~2 pm |
+**Used:** Sat 4 hrs (diagnostic + lock-in items 1–7).
+
+**Sun (3.5 hrs)**
+| Block | Time |
+|---|---|
+| Warm-up: items 8/9 (R args, binomial/hyper, Chebyshev/Markov, Bayes odds) | 15 min |
+| **Final_W25**, timed, no lookups (write "?") | 2 hrs |
+| Claude grades against the official solutions | — |
+| Review corrections, redo misses closed-book | ~1 hr |
+
+**Mon (5.5 hrs, done by ~2:30)**
+| Block | Time |
+|---|---|
+| **Final_W26**, timed, start by ~9:30 | 2 hrs |
+| Grade + fix | 1 hr |
+| Targeted set (Claude writes it, aimed at whatever is still weak) | 1.5 hrs |
+| Formula run-through | 30 min |
+
+**Exam-day traps:** one reading → SD, a number computed from draws → SE · hypotheses about the box · check the z-table row · keep the sign on z · "consistent with H₀," never "accept" · χ² E = row × col / N, each cell over its own E · bias: true = measured − bias.
