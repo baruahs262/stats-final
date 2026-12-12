@@ -67,3 +67,14 @@
   - Priority for Mon: CI vs test centering (watch W26 closely), n-pairing.
 - Micro-check (CI vs test, 900 people at 54%): **CI centered on the data ✅ (bug fixed)**. New issue: **rounded the SE 0.0166 → 0.02**, which widened the CI to include 0.5 and flipped the conclusion. Also answered "test" with the CI shortcut instead of z/P. Rule given: keep SEs to 3 sig figs; round only final answers. Told: 2 vs 1.96 both accepted; use 1.96 when borderline.
 - Last task Sun: R card from memory (photo). Then done for the day.
+- R card from memory (Sun): ~9.5/14. Wrong:
+  - #4 wrote `dbinom` for hypergeometric (should be `dhyper(x, this, other, draws)`)
+  - #6 missing 99% (`qnorm(0.995)`)
+  - #7 `pchisq` without `1 -`
+  - #8 `chisq.test(obs, exp)` (should be `p = c(proportions)`)
+  - #10 `sample(c(...), n, p)` (should be `replace = TRUE`)
+  - #13 `if` missing `(condition)`
+  - #14 `%` vs `%%`
+  - Correct: dbinom/pbinom/at-least, pnorm, 95% qnorm, matrix chisq.test, replicate/mean/sd, function syntax, x[1].
+  - **Re-test on Mon morning.**
+- Gave a Bayes odds mini-set for the last ~25 min of Sun (B1 phishing 2%/90%/5% → 26.9%; B2 two flags → 86.9%; B3 tree check).
