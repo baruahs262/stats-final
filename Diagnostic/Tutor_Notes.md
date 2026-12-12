@@ -58,3 +58,10 @@
 - W25 one-by-one review in progress (Q1, Q2 done). Then: closed-book redo of Q6, Q7a, Q4a → fresh drill set on the 4 leaks.
 - W25 review done, one by one. Drill 1 (redo set with new numbers: two-sample % from a table, χ² independence with unequal rows + row-sum check, CI vs test) was given. Key: /tmp/claude-0/s/609877332220/scratchpad/drill1_key.md (scratchpad; recompute if it's lost).
 - Sun check-in: 2.5 hrs done today → 6.5 used total, 6.5 left. Student is doing 1 more hr today (drill 1 + grading + R card), leaving 5.5 hrs for Mon. Mon plan unchanged: W26 timed (start ~9:30) → review one by one (student prefers per-question right/wrong/ideal) → targeted set → formula run-through. Stop by ~2:30.
+- **Drill 1 graded** (Sun):
+  - 1a ✅ perfect (two-sample %, H₀/H₁ written, z = 3, P = 0.00135).
+  - 1b method ✅ but **used n = 180 for Program A (should be 240)**. That's the 2nd n-pairing slip (also W25 Q5). Wrote H₀ as "no significant difference" (hypotheses are about the population p's: p_A = p_B).
+  - 2 ✅ perfect χ² independence (all 9 E's right, 13.22, df 4, reject). **χ² independence now fixed.**
+  - 3a ❌ **CI centered at the null 0.5 AGAIN** (2nd time, after W25 Q4a), and wrote H₀/H₁ for a CI. Mental model: "CI = where the data should fall around the expected value" (that's the null's acceptance region). 3b used the acceptance-region logic (valid, but no z or P). 3c reasoning shallow.
+  - **H₀/H₁ now written on every test → fixed.**
+  - Priority for Mon: CI vs test centering (watch W26 closely), n-pairing.
