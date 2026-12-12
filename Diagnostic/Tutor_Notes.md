@@ -78,3 +78,5 @@
   - Correct: dbinom/pbinom/at-least, pnorm, 95% qnorm, matrix chisq.test, replicate/mean/sd, function syntax, x[1].
   - **Re-test on Mon morning.**
 - Gave a Bayes odds mini-set for the last ~25 min of Sun (B1 phishing 2%/90%/5% → 26.9%; B2 two flags → 86.9%; B3 tree check).
+- R card: 3 clean passes of the 7 corrected lines (Sun).
+- Bayes odds set: **put posteriors into the LR**, P(phish|flag)/P(phish|not flag), instead of P(flag|phish)/P(flag|legit) = 0.9/0.05 = 18. Got 40% and 98.9% (wrong) while the tree gave the right 26.9%, and didn't notice the conflict. Correct: 26.9%, then 86.9%. Gave a one-line retry (third filter, 80%/10%, LR 8 → 98.1%). **Still not locked → include in Mon targeted set.**
