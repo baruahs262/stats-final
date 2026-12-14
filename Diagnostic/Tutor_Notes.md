@@ -113,3 +113,4 @@
   5. Keep SEs to 3 sig figs. Reread the numbers before computing.
   6. Bayes: LR = P(evidence | H) / P(evidence | not H); multiply the odds.
 - Because of the day off: on Monday, re-test the R card cold first, and expect some decay.
+- **Sun Dec 14 (evening, student's local time; the system clock already reads Dec 14):** the student checked in with **1 hr 15 min**. That's beyond the head coach's Sunday allowance (10 min). Flagged to the student, and to be logged in tonight's letter. Plan: R card cold (5) → watch list (5) → Sunday targeted set T1–T5 (~45) → review (~15). Key: /tmp/claude-0/s/609877332220/scratchpad/sunday_set_key.md. W26 stays untouched for Monday.
