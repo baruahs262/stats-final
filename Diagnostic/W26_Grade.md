@@ -1,6 +1,6 @@
 # Final_W26 — graded (Mon Dec 14, game day)
 
-**Score ≈ 226 / 250 (90%).** W25 was ≈169 (68%). **+57 points.**
+**Score ≈ 231 / 250 (92%)** after appeals (1a → 6/6, 4c sign restored, 7b revised). W25 was ≈169 (68%). **+62 points.**
 
 | Q | Score | Notes |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 4 | 39/40 | (a) R ✓. (b) ✓. (c) ✓, but z sign flipped: (3.09 − 3.5)/0.128 = **−3.2** (−1). |
 | 5 | 33/35 | (a) ✓. (b) math ✓, P one-sided ✓, conclusion ✓. **H₁ says "different," but the question says "higher"**. Write H₁: μ₂ > μ₀ (−2). |
 | 6 | 35/35 | Perfect. (W25's equivalent was 5/40.) Self-corrected a table misread. |
-| 7 | 32/40 | (a) Perfect. (b) H₀/H₁, df 2, crit 9.21, conclusion ✓. **Expected counts wrong** (84.5, 30.96, 6 / 25, 25.93, 12). Correct: row × col / N = 72, 37.33, 10.67 / 36, 18.67, 5.33. χ² ≈ 4.42 (−8). Conclusion survived by luck. |
+| 7 | 32/40 | (a) Perfect. (b) H₀/H₁, df 2, crit 9.21, conclusion ✓. **Expected counts wrong** (84.5, 30.96, 6 / 25, 25.93, 12). Correct: row × col / N = 72, 37.33, 10.67 / 36, 18.67, 5.33. **But their wrong E′ = O²/E makes every (O−E′)²/E′ term algebraically identical to (O−E)²/E**, so the χ² of 4.39 is exactly right. Revised to −5 for the wrong E's as written (they fail the row-sum check, break if any O = 0, and give the wrong E ≥ 5 check). |
 
 ## Leaks left (exam today)
 1. **χ² independence E's** (−8). Third miss overall; fixed in drills twice, slipped under exam conditions. E = row total × col total / N. **Check the row sums.**
