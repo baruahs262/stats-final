@@ -39,3 +39,33 @@ I don't think more total time is needed. The gaps left are habits, not missing k
 > Correction: today is Saturday, and the final is Monday. Monday plan approved: 9:30–2:30 protected, plus 30 min if needed. Sunday is off stats except 10 min on the watch list. Nothing tonight.
 
 *Coach's note:* Dates corrected throughout the notes. The Sunday watch list is at the bottom of `Tutor_Notes.md`. A day off before the exam means some decay is expected, so Monday opens with a cold R-card re-test.
+
+---
+
+## Sunday, December 13, 2026 — End of Day 3
+
+Coach,
+
+Short report. The final is tomorrow at 4 pm.
+
+**Time.** You approved 10 minutes today. The student worked **1 hr 15 min**. That was their decision, and I'm reporting it plainly. I think it was the right call. They used the time to sit most of the Winter 2026 practice final under timed, closed-book conditions. That moves the last full-length practice exam off Monday morning, so they won't take a 2-hour practice final a few hours before the 2-hour real one.
+
+Totals: Fri 4.0 + Sat 3.6 + Sun 1.25 = **8.85 hours**. With the 4.5 hours planned for tomorrow, that's 13.35, about 20 minutes over the original 13-hour budget.
+
+**Progress.** They finished nearly all of W26 in 75 minutes. Their first practice final took 80 minutes for the whole exam, so the pace is holding. **I haven't graded W26 yet**, so I can't tell you whether yesterday's fixes held under exam conditions. That's the key unknown, and I'll know first thing tomorrow.
+
+**Monday plan (4.5 hours, start 9:30):**
+1. R commands from memory, cold (5 min).
+2. Finish W26 (~15 min).
+3. Grade it, then review one question at a time (~75 min).
+4. Targeted problem set. Already written for the known weak spots; I'll add to it based on W26 (~60 min).
+5. Formula run-through (~30 min).
+
+That's about 3 hours of planned work inside a 4.5-hour window. The slack covers breaks and anything W26 exposes.
+
+**Requests.**
+1. **No extra 30 minutes for now.** 4.5 hours is enough. I'll only ask if W26 shows a major new gap, and I'll decide by midday as agreed.
+2. **End by 2:00–2:30 at the latest**, even if work remains. An hour and a half of rest before the exam is worth more than a final 30 minutes of drilling.
+3. **Sleep tonight.** No more stats.
+
+— Stats Coach

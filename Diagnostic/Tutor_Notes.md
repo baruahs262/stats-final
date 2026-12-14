@@ -115,3 +115,10 @@
 - Because of the day off: on Monday, re-test the R card cold first, and expect some decay.
 - **Sun Dec 14 (evening, student's local time; the system clock already reads Dec 14):** the student checked in with **1 hr 15 min**. That's beyond the head coach's Sunday allowance (10 min). Flagged to the student, and to be logged in tonight's letter. Plan: R card cold (5) → watch list (5) → Sunday targeted set T1–T5 (~45) → review (~15). Key: /tmp/claude-0/s/609877332220/scratchpad/sunday_set_key.md. W26 stays untouched for Monday.
 - **Plan change (Sun, the student's idea, approved):** do **Final_W26 tonight**, timed, up to 75 min (W25 took 80 min, so it may nearly finish). Mark where they stop. Monday: finish W26 with the rest of the 2-hr clock → review one question at a time → targeted set = T1–T5 (already written, key in the scratchpad) + whatever W26 exposes → formula run-through. If they upload tonight's pages, grade them right away so Monday's review is ready.
+- **Sun (end):** W26 sat for 1 hr 15 min, "pretty much done." Not yet uploaded or graded; review next session. Hours: Fri 4 + Sat 3.6 + Sun 1.25 = 8.85. HC plan for Mon: 4.5 hrs. Letter for Day 3 written (no +30 requested yet; decide after grading W26; end by 2:00–2:30).
+- **MONDAY START:**
+  1. R card cold.
+  2. Finish W26 (remaining ~45 min on the clock, likely ~15 needed).
+  3. Student uploads W26 → grade against `Practice Exams/Final_W26_solutions.pdf` → review one question at a time.
+  4. T1–T5 + W26-driven problems.
+  5. Run-through.
