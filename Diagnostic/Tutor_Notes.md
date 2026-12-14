@@ -123,3 +123,4 @@
   4. T1–T5 + W26-driven problems.
   5. Run-through.
 - **MON (game day) start:** student has 3 deep hrs now. W26 questions and solutions loaded (`/tmp/.../txt/W26*.txt`). Key typos: Q4c alternative should read μ ≠ 3.5. W26 total 250 (30/40/30/40/35/35/40). Plan: R card cold → finish W26 (≤45 min left on the clock) → upload → grade → one-by-one review → targeted set → run-through + exam checklist.
+- **W26 graded: ≈226/250 (90%)**, up from 169. Details in `Diagnostic/W26_Grade.md`. Leaks: χ² independence E's (wrong again under exam conditions; method unclear, asked the student), null SE for a 0-1 box test + box model, H₁ direction vs the question's wording, specific confounder / why observational, Bayes notation, z sign. Q6 (two-sample %) perfect, 35/35.
