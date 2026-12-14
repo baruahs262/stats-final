@@ -140,3 +140,13 @@
   - O5a ✅. O5b "too small" ✅ but with stratified reasoning. **O5c ❌: said stratified = "randomly select a stratum"** (that's cluster).
   - O6 logic ✅; `vals`/`val` name mismatch, `return val[1]` needs parentheses.
   - Weak: stratified vs cluster; sanity-check probabilities.
+- **Formula sheet from memory (Mon, ~3 hrs in):** solid on SD, SE sum/avg, SE_diff, χ² (E's, df), slope, binomial, hypergeometric, prior odds. Errors:
+  - ŷ = z_x·r + ȳ (missing ×SD_y)
+  - rms error written with SD_x (should be SD_y)
+  - CI centered on "μ" (should be the estimate from the data)
+  - SE_% missing (crossed out)
+  - Markov/Chebyshev written with "=" (should be ≤; Chebyshev is two-sided |X−avg| ≥ k·SD)
+  - LR = P(H|E)/P(H|!E): letters clash with the prior line (S); the Bayes notation leak persists
+  - stratified/cluster line not added
+  - R card blank ("remind me")
+  Fix assigned: rewrite the flagged lines cold.
