@@ -132,3 +132,11 @@
   - S7b: confounder "less sleep" weak; the classic is smoking. The student asked whether coffee causes lung cancer (answer: the association is largely explained by smoking).
 - Full Bayes lesson given (1000-person table → odds form → chaining → traps → recipe). Drill: (1) table ✅ (2) both ways ✅ 19%, LR 0.9/0.2 = 4.5 ✅ (self-corrected the notation). (3) ❌ used 0.2/0.9 for "not flagged" (inverse of the flagged LR → cancels to the prior, 5%). Correct LR = 0.10/0.80 = 1/8 → 2.9%. **Student's intuition doubted the answer (good).** (4) notation still P(def|flag) for 0.9. Remaining Bayes bug: building the "not" column (take the complement within EACH row).
 - Old-material sweep issued (key: /tmp/claude-0/s/609877332220/scratchpad/old_sweep_key.md).
+- **Old-material sweep graded:**
+  - O1 regression ✅✅✅.
+  - O2 EV/SE ✅. (b) skipped (≈46%). (c) right idea but called the distribution "left tailed" (it's right-skewed).
+  - O3 ✅✅.
+  - O4a arithmetic error: 0.734 (should be 0.132); R ✅. O4b ✅.
+  - O5a ✅. O5b "too small" ✅ but with stratified reasoning. **O5c ❌: said stratified = "randomly select a stratum"** (that's cluster).
+  - O6 logic ✅; `vals`/`val` name mismatch, `return val[1]` needs parentheses.
+  - Weak: stratified vs cluster; sanity-check probabilities.
